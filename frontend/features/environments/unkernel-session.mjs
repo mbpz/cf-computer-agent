@@ -18,8 +18,14 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint } = {}) {
       import('./storage/unkernel-checkpoint.mjs'),
     ]);
     workspace = new MemoryFs();
+    let restore;
+    if (checkpoint) {
+      const decoded = codec.decodeKernelCheckpoint(checkpoint);
+      restore = decoded.snapshot;
+      for (const file of decoded.files) workspace.writeFile(file.path, file.data);
+    }
     if (closed) throw new Error('VM_NOT_RUNNING');
-    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: false, memoryMiB: 256, mounts: { '/mnt/work': workspace }, ...(checkpoint ? { restore: codec.decodeKernelCheckpoint(checkpoint) } : {}) });
+    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: false, memoryMiB: 256, mounts: { '/mnt/work': workspace }, ...(restore ? { restore } : {}) });
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
     // The distro boots a real init rather than a console shell; use a PTY for
     // the interactive session while keeping kernel boot output visible.
@@ -129,7 +135,7 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint } = {}) {
     async checkpoint() {
       if (closed || !vm) throw new Error('VM_NOT_RUNNING');
       const codec = await import('./storage/unkernel-checkpoint.mjs');
-      return codec.encodeKernelCheckpoint(vm);
+      return codec.encodeKernelCheckpoint(vm, workspace);
     },
     async close() {
       if (closed) return;
