@@ -5,6 +5,7 @@ let outputDecoder = new TextDecoder();
 export function createUnkernelSession({ onOutput, onClosed } = {}) {
   if (typeof onOutput !== 'function' || typeof onClosed !== 'function') throw new Error('INVALID_SESSION');
   let vm = null;
+  let pty = null;
   let closed = false;
   let booting = null;
   let exitReported = false;
@@ -17,7 +18,11 @@ export function createUnkernelSession({ onOutput, onClosed } = {}) {
     if (closed) throw new Error('VM_NOT_RUNNING');
     vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: false, memoryMiB: 256 });
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
+    // The distro boots a real init rather than a console shell; use a PTY for
+    // the interactive session while keeping kernel boot output visible.
     vm.onOutput((bytes) => emit(outputDecoder.decode(bytes, { stream: true })));
+    pty = await vm.spawn();
+    pty.output.pipeTo(new WritableStream({ write(bytes) { emit(outputDecoder.decode(bytes, { stream: true })); } })).catch(() => {});
     vm.exited.then(() => {
       if (closed || exitReported) return;
       exitReported = true;
@@ -41,13 +46,15 @@ export function createUnkernelSession({ onOutput, onClosed } = {}) {
     async write(text) {
       if (closed) throw new Error('VM_NOT_RUNNING');
       if (typeof text !== 'string') throw new Error('INVALID_INPUT');
-      const kernel = await booting;
-      if (closed) throw new Error('VM_NOT_RUNNING');
-      await kernel.write(text);
+      await booting;
+      if (closed || !pty) throw new Error('VM_NOT_RUNNING');
+      await pty.write(text);
     },
     async close() {
       if (closed) return;
       closed = true;
+      pty?.close();
+      pty = null;
       if (vm) vm.stop();
     },
   });
