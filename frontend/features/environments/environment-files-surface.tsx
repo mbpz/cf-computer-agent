@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import type { EnvironmentMetadata } from '../../../shared/environments';
 import { Button } from '../../components/ui/button';
+import { Input } from '../../components/motion/input';
 import { frontendText, type LocaleRuntime } from '../../lib/i18n';
 import { useEnvironmentVm } from './environment-vm-provider';
 import { VM_SESSION_UNAVAILABLE } from './environment-vm-composition';
@@ -40,7 +41,7 @@ export function EnvironmentFiles({ environment, locale, onClose }: {
     <div className="space-y-2" data-vm-terminal aria-busy={snapshot.status === 'booting'}>
       <pre data-vm-output className="max-h-72 overflow-auto whitespace-pre-wrap rounded-md bg-muted p-3 text-xs">{snapshot.output || t('ENV_TERMINAL_EMPTY')}</pre>
       <div className="flex gap-2">
-        <input data-vm-input aria-label={t('ENV_TERMINAL_INPUT')} value={input} disabled={snapshot.status !== 'running'} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); void send(); } }} className="min-w-0 flex-1 rounded-md border bg-background px-3 py-2 font-mono text-sm" />
+        <Input data-vm-input aria-label={t('ENV_TERMINAL_INPUT')} value={input} disabled={snapshot.status !== 'running'} onChange={setInput} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); void send(); } }} className="min-w-0 flex-1 font-mono text-sm" />
         <Button type="button" data-vm-send disabled={snapshot.status !== 'running' || !input} onClick={() => void send()}>{t('ENV_TERMINAL_SEND')}</Button>
       </div>
       <p className="text-sm text-muted-foreground">{t('ENV_TERMINAL_NETWORK_PENDING')}</p>

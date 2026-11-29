@@ -631,8 +631,8 @@ App 级瞬时反馈通道。`ToastProvider` 在已认证分支挂载一次，`us
 - `frontend/features/environments/account-vm-runtime.mjs`: `5cfd8db87089437abd4e0c2edcc667b973ee4e57f9a0806886e7dcf326ff3c8d`
 - `frontend/features/environments/authenticated-vm-runtime.ts`: `f81bc382e47709dd818a3209b5974c53f87487821bebea8ab3112c2f687c4bf2`
 - `frontend/features/environments/connector-session.mjs`: `4bea623fd47128568d112e9cfa26ecdc90f114a6572e536b08d49f4537cc5269`
-- `frontend/features/environments/environment-files-surface.tsx`: `f24df6c74cbe83f85a7536bd9a9d2015df21634c1ccbea0fb3643449a70025ed`
-- `frontend/features/environments/environment-vm-composition.ts`: `b26be9b74c008c4bbddbc04e11c6bb0bf9853bc8aa9a0157a7175cd48abd47e7`
+- `frontend/features/environments/environment-files-surface.tsx`: `ddbb884f182260c953e3cdaa56735392a6558ae96bf27a308f947bb557750691`
+- `frontend/features/environments/environment-vm-composition.ts`: `f8bc5c046c15dcc50cb1ce0299b6ea9599a475d971ecac8bc16869a8d820ebb7`
 - `frontend/features/environments/environments-page.tsx`: `92d29c2f586d2de028cfec425826274c752c364b859b9e4c597547f51a055d78`
 - `frontend/features/environments/files/asset-import-panel.tsx`: `94e99cf3bcb2cc955388350c5ca6c7080bb976eed1dd9d5f0950fd8c2df8d725`
 - `frontend/features/environments/files/asset-import.ts`: `a825ff94a287acd8bc61cd517f27fe92d1ee32cd999948fb9e6f7d3def217338`

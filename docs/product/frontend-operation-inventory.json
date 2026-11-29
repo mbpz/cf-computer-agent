@@ -253,6 +253,7 @@
     "frontend/features/environments/storage/checkpoint-identity.mjs",
     "frontend/features/environments/storage/checkpoints.mjs",
     "frontend/features/environments/storage/reconcile-checkpoints.ts",
+    "frontend/features/environments/unkernel-session.mjs",
     "frontend/lib/activity-data.ts",
     "frontend/lib/admin-analytics-data.ts",
     "frontend/lib/admin-asset-hygiene-data.ts",
@@ -3116,9 +3117,14 @@
         "frontend/components/ui/pagination.tsx:73:37",
         "frontend/components/ui/pagination.tsx:74:5",
         "frontend/components/ui/skeleton.tsx:18:3",
-        "frontend/features/environments/environment-files-surface.tsx:26:37",
+        "frontend/features/environments/environment-files-surface.tsx:20:37",
         "frontend/features/environments/environment-files-surface.tsx:30:7",
-        "frontend/features/environments/environment-files-surface.tsx:34:7",
+        "frontend/features/environments/environment-files-surface.tsx:35:9",
+        "frontend/features/environments/environment-files-surface.tsx:36:9",
+        "frontend/features/environments/environment-files-surface.tsx:38:17",
+        "frontend/features/environments/environment-files-surface.tsx:39:59",
+        "frontend/features/environments/environment-files-surface.tsx:44:9",
+        "frontend/features/environments/environment-files-surface.tsx:45:9",
         "frontend/features/environments/environment-manager.ts:42:3",
         "frontend/features/environments/environment-manager.ts:51:51",
         "frontend/features/environments/environment-rename-dialog.tsx:45:5",
@@ -37269,10 +37275,10 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:26:37",
+      "id": "frontend/features/environments/environment-files-surface.tsx:20:37",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 26,
+      "line": 20,
       "column": 37,
       "kind": "jsx",
       "tag": "section",
@@ -37325,26 +37331,197 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:34:7",
+      "id": "frontend/features/environments/environment-files-surface.tsx:35:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 34,
-      "column": 7,
+      "line": 35,
+      "column": 9,
       "kind": "jsx",
       "tag": "Button",
       "attributes": {
         "type": "\"button\"",
         "data-vm-start": "true",
-        "disabled": "true",
-        "aria-disabled": "\"true\"",
-        "aria-describedby": "reasonId"
+        "disabled": "busy || snapshot.status === 'running'",
+        "aria-disabled": "busy || snapshot.status === 'running'",
+        "onClick": "() => void start()"
       },
-      "handlers": {},
+      "handlers": {
+        "onClick": "() => void start()"
+      },
       "spreads": [],
       "labels": [
         "t('ENV_START_VM')"
       ],
       "context": [],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:36:9",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 36,
+      "column": 9,
+      "kind": "jsx",
+      "tag": "Button",
+      "attributes": {
+        "type": "\"button\"",
+        "variant": "\"outline\"",
+        "data-vm-stop": "true",
+        "disabled": "snapshot.status !== 'running'",
+        "onClick": "() => void stop()"
+      },
+      "handlers": {
+        "onClick": "() => void stop()"
+      },
+      "spreads": [],
+      "labels": [
+        "t('ENV_STOP_VM')"
+      ],
+      "context": [],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:38:17",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 38,
+      "column": 17,
+      "kind": "jsx",
+      "tag": "p",
+      "attributes": {
+        "role": "\"alert\"",
+        "data-vm-error": "true",
+        "className": "\"text-sm text-destructive\""
+      },
+      "handlers": {},
+      "spreads": [],
+      "labels": [
+        "error"
+      ],
+      "context": [
+        {
+          "kind": "logical",
+          "expression": "error",
+          "operator": "&&"
+        }
+      ],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:39:59",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 39,
+      "column": 59,
+      "kind": "jsx",
+      "tag": "p",
+      "attributes": {
+        "role": "\"alert\"",
+        "className": "\"text-sm text-destructive\""
+      },
+      "handlers": {},
+      "spreads": [],
+      "labels": [
+        "snapshot.reason"
+      ],
+      "context": [
+        {
+          "kind": "logical",
+          "expression": "snapshot.status === 'failed' && snapshot.reason",
+          "operator": "&&"
+        }
+      ],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:44:9",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 44,
+      "column": 9,
+      "kind": "jsx",
+      "tag": "Input",
+      "attributes": {
+        "data-vm-input": "true",
+        "aria-label": "t('ENV_TERMINAL_INPUT')",
+        "value": "input",
+        "disabled": "snapshot.status !== 'running'",
+        "onChange": "setInput",
+        "onKeyDown": "event => { if (event.key === 'Enter') { event.preventDefault(); void send(); } }",
+        "className": "\"min-w-0 flex-1 font-mono text-sm\""
+      },
+      "handlers": {
+        "onChange": "setInput",
+        "onKeyDown": "event => { if (event.key === 'Enter') { event.preventDefault(); void send(); } }"
+      },
+      "spreads": [],
+      "labels": [],
+      "context": [
+        {
+          "kind": "container",
+          "tag": "div",
+          "attributes": {
+            "aria-busy": "snapshot.status === 'booting'"
+          }
+        }
+      ],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:45:9",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 45,
+      "column": 9,
+      "kind": "jsx",
+      "tag": "Button",
+      "attributes": {
+        "type": "\"button\"",
+        "data-vm-send": "true",
+        "disabled": "snapshot.status !== 'running' || !input",
+        "onClick": "() => void send()"
+      },
+      "handlers": {
+        "onClick": "() => void send()"
+      },
+      "spreads": [],
+      "labels": [
+        "t('ENV_TERMINAL_SEND')"
+      ],
+      "context": [
+        {
+          "kind": "container",
+          "tag": "div",
+          "attributes": {
+            "aria-busy": "snapshot.status === 'booting'"
+          }
+        }
+      ],
       "earlyReturns": [
         {
           "condition": "vm.status !== 'ready'",
