@@ -196,6 +196,10 @@ export function createApp(dependencies: AppDependencies = {}): ExportedHandler<E
           }
         }
 
+        if (url.pathname === "/unkernel/alpine.erofs") {
+          return await rangedAssetResponse(request, env);
+        }
+
         if (!url.pathname.startsWith("/api/")) {
           const assetRequest = knownWorkspaceRoute(url.pathname)
             ? new Request(new URL("/", url), request)
@@ -643,4 +647,39 @@ function withAssetSecurityHeaders(response: Response, requestId: string, request
   headers.set("x-frame-options", "DENY");
   headers.set("x-request-id", requestId);
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+/** Workers Assets does not honor Range for this 3.9 MiB EROFS. unkernel reads
+ * its distro image with byte ranges, so serve the pinned asset with bounded
+ * 206 responses from the same origin instead of relying on a third-party host. */
+async function rangedAssetResponse(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response(null, { status: 405, headers: { allow: "GET, HEAD", "cache-control": "no-store" } });
+  }
+  const asset = await env.ASSETS.fetch(new Request(new URL("/unkernel/alpine.erofs", request.url), { method: "GET" }));
+  if (!asset.ok) return asset;
+  const bytes = new Uint8Array(await asset.arrayBuffer());
+  const headers = new Headers({
+    "accept-ranges": "bytes",
+    "cache-control": "public, max-age=31536000, immutable",
+    "content-type": "application/octet-stream",
+    "x-content-type-options": "nosniff",
+  });
+  const range = request.headers.get("range");
+  if (!range) return new Response(request.method === "HEAD" ? null : bytes, { status: 200, headers });
+  const match = /^bytes=(\d*)-(\d*)$/u.exec(range.trim());
+  if (!match || (match[1] === "" && match[2] === "")) {
+    headers.set("content-range", `bytes */${bytes.length}`);
+    return new Response(null, { status: 416, headers });
+  }
+  const start = match[1] === "" ? Math.max(0, bytes.length - Number(match[2])) : Number(match[1]);
+  const end = match[1] !== "" && match[2] !== "" ? Number(match[2]) : match[1] === "" ? bytes.length - 1 : bytes.length - 1;
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end < start || start >= bytes.length) {
+    headers.set("content-range", `bytes */${bytes.length}`);
+    return new Response(null, { status: 416, headers });
+  }
+  const boundedEnd = Math.min(end, bytes.length - 1);
+  headers.set("content-length", String(boundedEnd - start + 1));
+  headers.set("content-range", `bytes ${start}-${boundedEnd}/${bytes.length}`);
+  return new Response(request.method === "HEAD" ? null : bytes.slice(start, boundedEnd + 1), { status: 206, headers });
 }
