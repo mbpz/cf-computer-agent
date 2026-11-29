@@ -509,6 +509,15 @@ Wave 4 之后本文件已无 import（shell 改用 beUI 的 `motion/popover.tsx`
 | `frontend/features/environments/network-lifecycle.mjs:67:2` | vm-not-mounted | 创建 lifecycle 且显式传入 events，随后 offline | end(browser-offline)，取消当前尝试，不自动重连。 |
 | `frontend/features/environments/network-lifecycle.mjs:68:2` | vm-not-mounted | 创建 lifecycle 且显式传入 events，随后 pagehide | end(page-hidden,true)，终止实例并清监听。 |
 
+## `frontend/features/environments/storage/unkernel-checkpoints.mjs`（2）
+
+[source:frontend/features/environments/environment-vm-composition.ts] 在 `/environments` 的 runtime 组合中创建两代 IndexedDB store；保存/恢复由用户显式按钮触发，未运行或非个人环境不写。checkpoint 内容只在本机、按成员/环境隔离，仍可能包含访客凭据与私有文件。
+
+| 源码坐标 | 分类 | 触发/可见条件 | 行为与边界 |
+| --- | --- | --- | --- |
+| `frontend/features/environments/storage/unkernel-checkpoints.mjs:50:44` | vm-runtime-checkpoint | 保存/加载/列出事务被 AbortSignal 取消 | 取消当前 IndexedDB 事务并返回 CHECKPOINT_CANCELLED，不写半成品。 |
+| `frontend/features/environments/storage/unkernel-checkpoints.mjs:125:3` | vm-runtime-checkpoint | 账户 owner 被终止时 | 取消在途事务、关闭数据库并拒绝后续 checkpoint 操作。 |
+
 ## `frontend/features/environments/storage/checkpoints.mjs`（2）
 
 [source:tools/browser-vm/runtime-owner-browser.mjs] 和 [source:tools/browser-vm/checkpoint-recovery-browser.mjs] 创建 store；正式前端现由 [source:frontend/features/environments/environment-vm-composition.ts] 在 `/environments` 挂载时构造同一 store（身份取 `storage/checkpoint-identity.mjs` → `tools/browser-vm/alpine-iso.mjs` 的固定 pin，避免第二份摘要来源），并由 `storage/reconcile-checkpoints.ts` 在挂载时对账。本版本有意不发布 VM 引擎，save/load 永远不可达。此为成员/环境本地 IndexedDB 快照，不是新增备份或加密要求。
@@ -631,8 +640,9 @@ App 级瞬时反馈通道。`ToastProvider` 在已认证分支挂载一次，`us
 - `frontend/features/environments/account-vm-runtime.mjs`: `5cfd8db87089437abd4e0c2edcc667b973ee4e57f9a0806886e7dcf326ff3c8d`
 - `frontend/features/environments/authenticated-vm-runtime.ts`: `f81bc382e47709dd818a3209b5974c53f87487821bebea8ab3112c2f687c4bf2`
 - `frontend/features/environments/connector-session.mjs`: `4bea623fd47128568d112e9cfa26ecdc90f114a6572e536b08d49f4537cc5269`
-- `frontend/features/environments/environment-files-surface.tsx`: `ddbb884f182260c953e3cdaa56735392a6558ae96bf27a308f947bb557750691`
-- `frontend/features/environments/environment-vm-composition.ts`: `f8bc5c046c15dcc50cb1ce0299b6ea9599a475d971ecac8bc16869a8d820ebb7`
+- `frontend/features/environments/environment-files-surface.tsx`: `e62debb8f4433a4e4641902c79e7328ca101ff69884cd7934ada71e7497a97d1`
+- `frontend/features/environments/environment-vm-composition.ts`: `ecc747316d2e3c924bb91e7c55d87c24cfd2a7b74558e4bb9fc7c005612d87df`
+- `frontend/features/environments/storage/unkernel-checkpoints.mjs`: `5152ba0c8e7b6e4977e69fe582eefbb8ccfe05d506ea7b4fbe8a2abb300feca7`
 - `frontend/features/environments/environments-page.tsx`: `92d29c2f586d2de028cfec425826274c752c364b859b9e4c597547f51a055d78`
 - `frontend/features/environments/files/asset-import-panel.tsx`: `94e99cf3bcb2cc955388350c5ca6c7080bb976eed1dd9d5f0950fd8c2df8d725`
 - `frontend/features/environments/files/asset-import.ts`: `a825ff94a287acd8bc61cd517f27fe92d1ee32cd999948fb9e6f7d3def217338`

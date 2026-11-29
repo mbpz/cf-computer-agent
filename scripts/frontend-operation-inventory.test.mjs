@@ -157,7 +157,7 @@ test("manual unassigned review covers every current candidate exactly once with 
   // ships no VM engine or guest images, so every action in it is permanently
   // unavailable (disabled, unrendered, or gated on a start that cannot succeed).
   // The per-row checks below are unchanged.
-  const categories = new Set(["app-boundary", "public-dynamic", "background", "unmounted-ui", "vm-not-mounted", "vm-runtime-unshipped"]);
+  const categories = new Set(["app-boundary", "public-dynamic", "background", "unmounted-ui", "vm-not-mounted", "vm-runtime-unshipped", "vm-runtime-checkpoint"]);
   for (const [,id,category,trigger,effect] of rows) {
     assert.ok(categories.has(category), `unsupported disposition: ${id}`);
     assert.ok(trigger.trim().length > 5 && effect.trim().length > 5, `missing trigger/effect: ${id}`);

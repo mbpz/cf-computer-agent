@@ -253,6 +253,8 @@
     "frontend/features/environments/storage/checkpoint-identity.mjs",
     "frontend/features/environments/storage/checkpoints.mjs",
     "frontend/features/environments/storage/reconcile-checkpoints.ts",
+    "frontend/features/environments/storage/unkernel-checkpoint.mjs",
+    "frontend/features/environments/storage/unkernel-checkpoints.mjs",
     "frontend/features/environments/unkernel-session.mjs",
     "frontend/lib/activity-data.ts",
     "frontend/lib/admin-analytics-data.ts",
@@ -3118,13 +3120,15 @@
         "frontend/components/ui/pagination.tsx:74:5",
         "frontend/components/ui/skeleton.tsx:18:3",
         "frontend/features/environments/environment-files-surface.tsx:20:37",
-        "frontend/features/environments/environment-files-surface.tsx:30:7",
-        "frontend/features/environments/environment-files-surface.tsx:35:9",
-        "frontend/features/environments/environment-files-surface.tsx:36:9",
-        "frontend/features/environments/environment-files-surface.tsx:38:17",
-        "frontend/features/environments/environment-files-surface.tsx:39:59",
-        "frontend/features/environments/environment-files-surface.tsx:44:9",
-        "frontend/features/environments/environment-files-surface.tsx:45:9",
+        "frontend/features/environments/environment-files-surface.tsx:32:7",
+        "frontend/features/environments/environment-files-surface.tsx:37:9",
+        "frontend/features/environments/environment-files-surface.tsx:38:9",
+        "frontend/features/environments/environment-files-surface.tsx:39:9",
+        "frontend/features/environments/environment-files-surface.tsx:40:9",
+        "frontend/features/environments/environment-files-surface.tsx:43:17",
+        "frontend/features/environments/environment-files-surface.tsx:44:59",
+        "frontend/features/environments/environment-files-surface.tsx:49:9",
+        "frontend/features/environments/environment-files-surface.tsx:50:9",
         "frontend/features/environments/environment-manager.ts:42:3",
         "frontend/features/environments/environment-manager.ts:51:51",
         "frontend/features/environments/environment-rename-dialog.tsx:45:5",
@@ -6302,6 +6306,8 @@
     "frontend/features/environments/network-lifecycle.mjs:68:2",
     "frontend/features/environments/storage/checkpoints.mjs:49:42",
     "frontend/features/environments/storage/checkpoints.mjs:128:3",
+    "frontend/features/environments/storage/unkernel-checkpoints.mjs:50:44",
+    "frontend/features/environments/storage/unkernel-checkpoints.mjs:125:3",
     "frontend/lib/use-toast.tsx:28:7",
     "frontend/lib/workspace-location.ts:63:3",
     "frontend/pages/workbench-landing/workbench-scene-runtime.ts:120:3",
@@ -37302,10 +37308,10 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:30:7",
+      "id": "frontend/features/environments/environment-files-surface.tsx:32:7",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 30,
+      "line": 32,
       "column": 7,
       "kind": "jsx",
       "tag": "Button",
@@ -37331,10 +37337,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:35:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:37:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 35,
+      "line": 37,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37361,10 +37367,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:36:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:38:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 36,
+      "line": 38,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37391,10 +37397,70 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:38:17",
+      "id": "frontend/features/environments/environment-files-surface.tsx:39:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 38,
+      "line": 39,
+      "column": 9,
+      "kind": "jsx",
+      "tag": "Button",
+      "attributes": {
+        "type": "\"button\"",
+        "variant": "\"outline\"",
+        "data-vm-save": "true",
+        "disabled": "snapshot.status !== 'running' || busy || environment.type !== 'personal'",
+        "onClick": "() => void save()"
+      },
+      "handlers": {
+        "onClick": "() => void save()"
+      },
+      "spreads": [],
+      "labels": [
+        "t('ENV_SAVE_VM')"
+      ],
+      "context": [],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:40:9",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 40,
+      "column": 9,
+      "kind": "jsx",
+      "tag": "Button",
+      "attributes": {
+        "type": "\"button\"",
+        "variant": "\"outline\"",
+        "data-vm-restore": "true",
+        "disabled": "busy || snapshot.status === 'running' || environment.type !== 'personal'",
+        "onClick": "() => void restore()"
+      },
+      "handlers": {
+        "onClick": "() => void restore()"
+      },
+      "spreads": [],
+      "labels": [
+        "t('ENV_RESTORE_VM')"
+      ],
+      "context": [],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:43:17",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 43,
       "column": 17,
       "kind": "jsx",
       "tag": "p",
@@ -37423,10 +37489,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:39:59",
+      "id": "frontend/features/environments/environment-files-surface.tsx:44:59",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 39,
+      "line": 44,
       "column": 59,
       "kind": "jsx",
       "tag": "p",
@@ -37454,10 +37520,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:44:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:49:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 44,
+      "line": 49,
       "column": 9,
       "kind": "jsx",
       "tag": "Input",
@@ -37493,10 +37559,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:45:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:50:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 45,
+      "line": 50,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -41032,6 +41098,48 @@
         "'abort'",
         "abort",
         "{once:true}"
+      ],
+      "attributes": {},
+      "handlers": {},
+      "spreads": [],
+      "labels": [],
+      "context": [],
+      "earlyReturns": []
+    },
+    {
+      "id": "frontend/features/environments/storage/unkernel-checkpoints.mjs:50:44",
+      "path": "frontend/features/environments/storage/unkernel-checkpoints.mjs",
+      "owner": "createUnkernelCheckpointStore",
+      "line": 50,
+      "column": 44,
+      "kind": "listener",
+      "tag": "signal?.addEventListener",
+      "event": "'abort'",
+      "arguments": [
+        "'abort'",
+        "abort",
+        "{ once: true }"
+      ],
+      "attributes": {},
+      "handlers": {},
+      "spreads": [],
+      "labels": [],
+      "context": [],
+      "earlyReturns": []
+    },
+    {
+      "id": "frontend/features/environments/storage/unkernel-checkpoints.mjs:125:3",
+      "path": "frontend/features/environments/storage/unkernel-checkpoints.mjs",
+      "owner": "createUnkernelCheckpointStore",
+      "line": 125,
+      "column": 3,
+      "kind": "listener",
+      "tag": "owner.signal.addEventListener",
+      "event": "'abort'",
+      "arguments": [
+        "'abort'",
+        "close",
+        "{ once: true }"
       ],
       "attributes": {},
       "handlers": {},
