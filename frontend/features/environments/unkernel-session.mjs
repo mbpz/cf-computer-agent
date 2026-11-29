@@ -20,8 +20,9 @@ export function createUnkernelSession({ onOutput, onClosed } = {}) {
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
     // The distro boots a real init rather than a console shell; use a PTY for
     // the interactive session while keeping kernel boot output visible.
-    vm.onOutput((bytes) => emit(outputDecoder.decode(bytes, { stream: true })));
+    const stopConsole = vm.onOutput((bytes) => emit(outputDecoder.decode(bytes, { stream: true })));
     pty = await vm.spawn();
+    stopConsole();
     pty.output.pipeTo(new WritableStream({ write(bytes) { emit(outputDecoder.decode(bytes, { stream: true })); } })).catch(() => {});
     vm.exited.then(() => {
       if (closed || exitReported) return;
