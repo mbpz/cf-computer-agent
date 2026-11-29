@@ -32,7 +32,7 @@
 1. **Phase 1 · 会话适配器（已完成）**：`unkernel-session.mjs` 已接入 `AccountVmRuntime`，产品页提供 Start/Stop、控制台输出和命令输入；正式站已验证 base shell 启动与 `uname -a`。CSP 已加入 `wasm-unsafe-eval`。文件、网络、检查点仍按后续 Phase 接入。
 2. **Phase 2 · 镜像与构建（已完成）**：Vite 托管 unkernel SDK/wasm；`scripts/fetch-unkernel-distro.mjs` 按固定 size/SHA-256 拉取 Alpine EROFS；Worker 提供 Range 路由；PTY 已验证 Alpine 3.24.4/aarch64 交互。
 3. **Phase 3 · 检查点（已完成）**：`snapshot({commit, hold: continue})` 保存并保持客机运行；`createKernel({restore})` 恢复；两代 IndexedDB 存储绑定成员/环境、校验 identity/size/SHA-256；已验证停止后恢复与刷新后恢复。
-4. **Phase 4 · 文件与网络（进行中）**：MemoryFs 已挂载到客体 `/mnt/work` 并接回文件面板，list/read/save/mkdir/remove/rename/upload/download 经 host mount 工作；已实测终端写入、列表与编辑器读取。网络 backend、完整文件 UI 回归和检查点内文件持久化仍待接入。
+4. **Phase 4 · 文件与网络（进行中）**：MemoryFs 已挂载到客体 `/mnt/work` 并接回文件面板，list/read/save/mkdir/remove/rename/upload/download 经 host mount 工作；已实测终端写入、列表与编辑器读取。检查点内 MemoryFs 文件已持久化并实测恢复；网络 backend 与完整文件 UI 回归仍待接入。
 5. **Phase 5 · 验收与移除 v86**：用 Ego 在正式/隔离域名跑环境创建→启动→终端→文件→保存/恢复→停止→删除；通过后删除 `v86` 依赖、BIOS/ISO 固定资产和对应测试，更新 G0 证据与功能清单。未通过前保留 v86 作为仅开发回退，不发布双引擎。
 
 ## 必须保留的安全边界
