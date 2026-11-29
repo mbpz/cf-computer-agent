@@ -1,6 +1,9 @@
-import { useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useState, useSyncExternalStore } from 'react';
 import type { EnvironmentMetadata } from '../../../shared/environments';
 import { Button } from '../../components/ui/button';
+import { useAccountNetworkOwner } from './account-network-boundary';
+
+const FilesPanel = lazy(async () => ({ default: (await import('./files/files-panel')).FilesPanel }));
 import { Input } from '../../components/motion/input';
 import { frontendText, type LocaleRuntime } from '../../lib/i18n';
 import { useEnvironmentVm } from './environment-vm-provider';
@@ -14,6 +17,8 @@ export function EnvironmentFiles({ environment, locale, onClose }: {
   environment: EnvironmentMetadata; locale: LocaleRuntime; onClose: () => void;
 }) {
   const vm = useEnvironmentVm();
+  const memberId = useAccountNetworkOwner().scope.memberId;
+  const submission = { memberId };
   const [input, setInput] = useState('');
   const [error, setError] = useState<string>();
   const t = (key: string) => frontendText(locale, key);
@@ -51,6 +56,8 @@ export function EnvironmentFiles({ environment, locale, onClose }: {
       </div>
       <p className="text-sm text-muted-foreground">{t('ENV_TERMINAL_NETWORK_PENDING')}</p>
     </div>
-    <p data-environment-files-pending className="text-sm text-muted-foreground">{t('ENV_FILES_PENDING')}</p>
+    <Suspense fallback={<p data-environment-files-loading aria-busy="true">{t('ENV_RUNTIME_PREPARING')}</p>}>
+      <FilesPanel runtime={runtime} submission={submission} locale={locale.locale} />
+    </Suspense>
   </section>;
 }
