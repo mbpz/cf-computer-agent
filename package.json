@@ -72,7 +72,8 @@
     "test:frontend-types": "node --test scripts/frontend-typecheck-contract.test.mjs",
     "test:frontend-operations": "node --test scripts/frontend-operation-inventory.test.mjs",
     "audit:frontend-operations": "node scripts/frontend-operation-inventory.mjs --check",
-    "inventory:frontend-operations": "node scripts/frontend-operation-inventory.mjs --write"
+    "inventory:frontend-operations": "node scripts/frontend-operation-inventory.mjs --write",
+    "test:browser-vm:unkernel-spike": "node tools/browser-vm/unkernel-spike.mjs"
   },
   "dependencies": {
     "@cloudflare/computer": "0.1.1",
@@ -89,7 +90,8 @@
     "react-dom": "^19.2.8",
     "shiki": "^4.5.0",
     "tailwind-merge": "^3.6.0",
-    "three": "0.180.0"
+    "three": "0.180.0",
+    "unkernel": "0.2.0-261128-df6d726"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.20.3",

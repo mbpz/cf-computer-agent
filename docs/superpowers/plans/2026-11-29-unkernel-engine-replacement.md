@@ -1,0 +1,42 @@
+# unkernel 替换 v86 的执行计划
+
+日期：2026-11-29
+状态：Phase 0 已跑通；产品引擎替换未完成
+决策：用 [unkernel](https://github.com/pithings/unkernel) 替换 v86，而不是并行维护两套引擎。
+
+## Phase 0（已完成）
+
+- 固定依赖：`unkernel@0.2.0-261128-df6d726`（MIT SDK，内核 GPL-2.0-or-later）。
+- `tools/browser-vm/unkernel-spike.mjs` 在 Node 24 实际启动 Linux 7.3.4 wasm 内核：
+  - JSPI/WebAssembly 能力检查通过；
+  - `uname -a` 返回 `Linux unkernel ... aarch64`；
+  - `sh` 与 PTY `spawn` 可执行并回收输出；
+  - 首次启动约 170 ms（base shell，无发行版）。
+- `npm run test:browser-vm:unkernel-spike` 可复跑；该脚本是引擎探针，不是产品验收。
+
+## 与现有 v86 实现的映射
+
+| 现有部件 | unkernel 对应 | 替换要点 |
+| --- | --- | --- |
+| `v86` + BIOS/ISO 六个固定镜像 | `unkernel.wasm` + 自托管 Alpine/Debian EROFS | 删除 v86 引擎与 BIOS/ISO 下载；镜像改为 HTTP range 托管并固定 size/SHA-256 |
+| `prepareAlpineIso` / 串口终端 | `createKernel`、`exec`、`spawn`、PTY | 统一成 `AccountVmRuntime` 的 session：`ready`、`write`、`onOutput`、`close` |
+| v86 9p 文件适配器 | `mounts` + `MemoryFs`/`Fs` 9p | 文件面板改用 unkernel 的 host mount；保留现有大小/路径/冲突边界 |
+| v86 检查点 | `vm.snapshot({stop:true})` + `decode/encodeSnapshot` | 检查点身份改用 unkernel fingerprint、CPU 数、内存/设备/磁盘身份；先验 256 MiB 配置是否满足 512 MiB 产品上限 |
+| v86 虚拟网卡 + WISP/本机连接器 | `net` 自定义 backend 或 `wispBackend` | 用现有 connector 的 connect/lookup 实现 custom backend；不恢复旧 TCP 会话 |
+| v86 Worker/生命周期 | unkernel WorkerKernel（可选） | 先主线程/单 CPU 跑通，再开 `worker:true`；SMP 需 COOP/COEP |
+| `workspace.vm` 权限/环境元数据 | 不变 | 继续走现有 D1 环境 API 和身份边界 |
+
+## 后续阶段
+
+1. **Phase 1 · 会话适配器**：新增 `unkernel-session.mjs`，实现 `createSession` 的 `ready/write/close/checkpoint/file`；先以 base shell 上产品页 `/environments` 启停和终端输出，不接网络与持久化。
+2. **Phase 2 · 镜像与构建**：构建 Vite 可托管的 unkernel SDK/worker/资产；自托管 Alpine EROFS；替换构建隔离规则与资产清单，固定哈希；补齐许可证/第三方通知。
+3. **Phase 3 · 检查点**：用 `snapshot({stop:true})` 保存，`createKernel({restore})` 恢复；迁移 `checkpoint-identity`、存储上限和恢复失败测试；验证 256 MiB 客体内存。
+4. **Phase 4 · 文件与网络**：MemoryFs/host mount 接文件面板；custom net backend 接现有连接器；保留 DNS/私网/预算边界；验证断网、恢复后不恢复旧 TCP。
+5. **Phase 5 · 验收与移除 v86**：用 Ego 在正式/隔离域名跑环境创建→启动→终端→文件→保存/恢复→停止→删除；通过后删除 `v86` 依赖、BIOS/ISO 固定资产和对应测试，更新 G0 证据与功能清单。未通过前保留 v86 作为仅开发回退，不发布双引擎。
+
+## 必须保留的安全边界
+
+- 不改成远程 VM；Linux 仍在访问者浏览器内。
+- 不把 unkernel 的网络能力直接暴露为公共代理；继续用成员授权、一次性票据、域名/IP/端口/预算策略。
+- 不把 10 MB 内核资产或发行版镜像提交进仓库；走固定版本制品与摘要。
+- 快照可能包含访客凭据/私有文件，继续按现有检查点加密与账户隔离处理。
