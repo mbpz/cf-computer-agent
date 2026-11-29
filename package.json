@@ -73,7 +73,8 @@
     "test:frontend-operations": "node --test scripts/frontend-operation-inventory.test.mjs",
     "audit:frontend-operations": "node scripts/frontend-operation-inventory.mjs --check",
     "inventory:frontend-operations": "node scripts/frontend-operation-inventory.mjs --write",
-    "test:browser-vm:unkernel-spike": "node tools/browser-vm/unkernel-spike.mjs"
+    "test:browser-vm:unkernel-spike": "node tools/browser-vm/unkernel-spike.mjs",
+    "dev:browser-vm:unkernel": "vite --config tools/browser-vm/unkernel-browser/vite.config.mjs"
   },
   "dependencies": {
     "@cloudflare/computer": "0.1.1",

@@ -13,6 +13,7 @@
   - `sh` 与 PTY `spawn` 可执行并回收输出；
   - 首次启动约 170 ms（base shell，无发行版）。
 - `npm run test:browser-vm:unkernel-spike` 可复跑；该脚本是引擎探针，不是产品验收。
+- `tools/browser-vm/unkernel-browser/` 浏览器 Spike 已用 Ego 实际启动：JSPI 通过、`running` 状态、控制台输出内核启动日志，输入 `uname -a` 返回真实内核版本；这是开发 Spike，不是产品 `/environments`。运行：`npm run dev:browser-vm:unkernel`（127.0.0.1:5199）。
 
 ## 与现有 v86 实现的映射
 
