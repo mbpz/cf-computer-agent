@@ -15,7 +15,9 @@ export async function sha256Hex(bytes) {
 }
 
 export async function encodeKernelCheckpoint(vm) {
-  const snapshot = await vm.snapshot({ stop: true });
+  // Keep the guest running: `commit` saves at the consistent point and then
+  // releases it, so saving does not race the session's onClosed handler.
+  const snapshot = await vm.snapshot({ commit: async () => {}, hold: async () => 'continue' });
   const encoded = encodeSnapshot(snapshot);
   const state = encoded.buffer.slice(encoded.byteOffset, encoded.byteOffset + encoded.byteLength);
   return {
