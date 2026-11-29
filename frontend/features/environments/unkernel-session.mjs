@@ -2,7 +2,7 @@
 // remain fail-closed until their own phases land.
 let outputDecoder = new TextDecoder();
 
-export function createUnkernelSession({ onOutput, onClosed } = {}) {
+export function createUnkernelSession({ onOutput, onClosed, checkpoint } = {}) {
   if (typeof onOutput !== 'function' || typeof onClosed !== 'function') throw new Error('INVALID_SESSION');
   let vm = null;
   let pty = null;
@@ -11,12 +11,13 @@ export function createUnkernelSession({ onOutput, onClosed } = {}) {
   let exitReported = false;
   const emit = (text) => { if (!closed && text) onOutput(text); };
   const ready = (async () => {
-    const [{ createKernel }, wasm] = await Promise.all([
+    const [{ createKernel }, wasm, codec] = await Promise.all([
       import('unkernel'),
       import('unkernel/unkernel.wasm?url'),
+      import('./storage/unkernel-checkpoint.mjs'),
     ]);
     if (closed) throw new Error('VM_NOT_RUNNING');
-    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: false, memoryMiB: 256 });
+    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: false, memoryMiB: 256, ...(checkpoint ? { restore: codec.decodeKernelCheckpoint(checkpoint) } : {}) });
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
     // The distro boots a real init rather than a console shell; use a PTY for
     // the interactive session while keeping kernel boot output visible.
@@ -50,6 +51,11 @@ export function createUnkernelSession({ onOutput, onClosed } = {}) {
       await booting;
       if (closed || !pty) throw new Error('VM_NOT_RUNNING');
       await pty.write(text);
+    },
+    async checkpoint() {
+      if (closed || !vm) throw new Error('VM_NOT_RUNNING');
+      const codec = await import('./storage/unkernel-checkpoint.mjs');
+      return codec.encodeKernelCheckpoint(vm);
     },
     async close() {
       if (closed) return;

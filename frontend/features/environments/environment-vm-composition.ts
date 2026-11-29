@@ -32,14 +32,14 @@ export interface EnvironmentVmComposition {
 export async function composeEnvironmentVm({ owner, requester, locks }: {
   owner: AccountNetworkOwner; requester?: Fetcher; locks?: Pick<LockManager, 'request'> | null;
 }): Promise<EnvironmentVmComposition> {
-  const [authenticated, storage, identityModule, unkernel] = await Promise.all([
+  const [authenticated, storage, checkpoint, unkernel] = await Promise.all([
     import('./authenticated-vm-runtime'),
-    import('./storage/checkpoints.mjs'),
-    import('./storage/checkpoint-identity.mjs'),
+    import('./storage/unkernel-checkpoints.mjs'),
+    import('./storage/unkernel-checkpoint.mjs'),
     import('./unkernel-session.mjs'),
   ]);
-  const identity = await identityModule.alpineCheckpointIdentity();
-  const checkpoints = storage.createCheckpointStore({ owner, identity });
+  const identity = checkpoint.UNKERNEL_CHECKPOINT_IDENTITY;
+  const checkpoints = storage.createUnkernelCheckpointStore({ owner, identity });
   const runtime = authenticated.createAuthenticatedVmRuntime({
     owner,
     checkpoints,

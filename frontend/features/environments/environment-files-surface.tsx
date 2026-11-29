@@ -23,6 +23,8 @@ export function EnvironmentFiles({ environment, locale, onClose }: {
   const busy = snapshot.status !== 'idle' && snapshot.status !== 'running' && snapshot.status !== 'failed';
   const start = async () => { setError(undefined); try { await runtime.start(environment); } catch (cause) { setError(cause instanceof Error ? cause.message : 'VM_START_FAILED'); } };
   const stop = async () => { setError(undefined); try { await runtime.stop(); } catch (cause) { setError(cause instanceof Error ? cause.message : 'VM_STOP_FAILED'); } };
+  const save = async () => { setError(undefined); try { await runtime.save(); } catch (cause) { setError(cause instanceof Error ? cause.message : 'VM_SAVE_FAILED'); } };
+  const restore = async () => { setError(undefined); try { await runtime.start(environment, { restore: true }); } catch (cause) { setError(cause instanceof Error ? cause.message : 'VM_RESTORE_FAILED'); } };
   const send = async () => { if (!input || snapshot.status !== 'running') return; try { await runtime.write(input.endsWith('\n') ? input : `${input}\n`); setInput(''); } catch (cause) { setError(cause instanceof Error ? cause.message : 'VM_INPUT_FAILED'); } };
   return <section data-environment-files data-environment-files-for={environment.id} className="space-y-4 rounded-md border p-4">
     <header className="flex flex-wrap items-center justify-between gap-3">
@@ -34,7 +36,10 @@ export function EnvironmentFiles({ environment, locale, onClose }: {
       <div className="flex flex-wrap gap-2">
         <Button type="button" data-vm-start disabled={busy || snapshot.status === 'running'} aria-disabled={busy || snapshot.status === 'running'} onClick={() => void start()}>{t('ENV_START_VM')}</Button>
         <Button type="button" variant="outline" data-vm-stop disabled={snapshot.status !== 'running'} onClick={() => void stop()}>{t('ENV_STOP_VM')}</Button>
+        <Button type="button" variant="outline" data-vm-save disabled={snapshot.status !== 'running' || busy || environment.type !== 'personal'} onClick={() => void save()}>{t('ENV_SAVE_VM')}</Button>
+        <Button type="button" variant="outline" data-vm-restore disabled={busy || snapshot.status === 'running' || environment.type !== 'personal'} onClick={() => void restore()}>{t('ENV_RESTORE_VM')}</Button>
       </div>
+      {snapshot.savedAt && <p data-vm-saved-at className="text-xs text-muted-foreground">{t('ENV_SAVED_AT')}: {snapshot.savedAt}</p>}
       {error && <p role="alert" data-vm-error className="text-sm text-destructive">{error}</p>}
       {snapshot.status === 'failed' && snapshot.reason && <p role="alert" className="text-sm text-destructive">{snapshot.reason}</p>}
     </div>
