@@ -101,6 +101,14 @@ export function createAccountVmRuntime({ owner, locks = globalThis.navigator?.lo
           }
         }
         let restored;
+        if (!restore && checkpoints) {
+          // A fresh start after an existing checkpoint still saves as the next
+          // generation; expectedRevision 0 would otherwise conflict forever.
+          try {
+            const latest = await checkpoints.list(run.environment, { signal: run.operation.signal });
+            run.revision = latest[0]?.revision ?? 0;
+          } catch { /* checkpoint storage failure must not block a fresh boot */ }
+        }
         if (restore) {
           publish({status:'restoring'});
           owner.disconnectEnvironment(environment.id);
