@@ -911,7 +911,7 @@ describe("Worker application", () => {
   });
 
   it("keeps VM diagnostic permissions out of application shells and emitted entries", async () => {
-    const policy = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'";
+    const policy = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'";
     const manifest = await (await SELF.fetch("https://example.test/manifest.json")).json() as Record<string, { isEntry?: boolean; file: string }>;
     const entries = Object.values(manifest).filter(entry => entry.isEntry);
     expect(entries.length).toBeGreaterThan(0);

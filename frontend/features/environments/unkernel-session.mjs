@@ -23,10 +23,19 @@ export function createUnkernelSession({ onOutput, onClosed } = {}) {
       exitReported = true;
       emit(outputDecoder.decode());
       onClosed();
-    }, () => { if (!closed && !exitReported) { exitReported = true; onClosed(); } });
+    }, (error) => {
+      if (closed || exitReported) return;
+      exitReported = true;
+      emit(`\n[unkernel exited] ${error instanceof Error ? error.message : String(error)}\n`);
+      onClosed();
+    });
     return vm;
   })();
-  booting = ready.catch((error) => { if (!closed) onClosed(); throw error; });
+  booting = ready.catch((error) => {
+    if (!closed) emit(`\n[unkernel boot failed] ${error instanceof Error ? error.message : String(error)}\n`);
+    if (!closed) onClosed();
+    throw error;
+  });
   return Object.freeze({
     ready: booting,
     async write(text) {
