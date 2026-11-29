@@ -1,0 +1,45 @@
+// Phase 1 unkernel session: base shell only. Product network/files/checkpoints
+// remain fail-closed until their own phases land.
+let outputDecoder = new TextDecoder();
+
+export function createUnkernelSession({ onOutput, onClosed } = {}) {
+  if (typeof onOutput !== 'function' || typeof onClosed !== 'function') throw new Error('INVALID_SESSION');
+  let vm = null;
+  let closed = false;
+  let booting = null;
+  let exitReported = false;
+  const emit = (text) => { if (!closed && text) onOutput(text); };
+  const ready = (async () => {
+    const [{ createKernel }, wasm] = await Promise.all([
+      import('unkernel'),
+      import('unkernel/unkernel.wasm?url'),
+    ]);
+    if (closed) throw new Error('VM_NOT_RUNNING');
+    vm = await createKernel({ kernel: wasm.default, net: false, memoryMiB: 256 });
+    if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
+    vm.onOutput((bytes) => emit(outputDecoder.decode(bytes, { stream: true })));
+    vm.exited.then(() => {
+      if (closed || exitReported) return;
+      exitReported = true;
+      emit(outputDecoder.decode());
+      onClosed();
+    }, () => { if (!closed && !exitReported) { exitReported = true; onClosed(); } });
+    return vm;
+  })();
+  booting = ready.catch((error) => { if (!closed) onClosed(); throw error; });
+  return Object.freeze({
+    ready: booting,
+    async write(text) {
+      if (closed) throw new Error('VM_NOT_RUNNING');
+      if (typeof text !== 'string') throw new Error('INVALID_INPUT');
+      const kernel = await booting;
+      if (closed) throw new Error('VM_NOT_RUNNING');
+      await kernel.write(text);
+    },
+    async close() {
+      if (closed) return;
+      closed = true;
+      if (vm) vm.stop();
+    },
+  });
+}

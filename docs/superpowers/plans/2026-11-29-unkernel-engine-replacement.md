@@ -29,7 +29,7 @@
 
 ## 后续阶段
 
-1. **Phase 1 · 会话适配器**：新增 `unkernel-session.mjs`，实现 `createSession` 的 `ready/write/close/checkpoint/file`；先以 base shell 上产品页 `/environments` 启停和终端输出，不接网络与持久化。
+1. **Phase 1 · 会话适配器（进行中）**：已新增 `unkernel-session.mjs` 并接入 `AccountVmRuntime`，产品页提供 Start/Stop、控制台输出和命令输入；base shell 可启动。文件、网络、检查点仍按后续 Phase 接入。
 2. **Phase 2 · 镜像与构建**：构建 Vite 可托管的 unkernel SDK/worker/资产；自托管 Alpine EROFS；替换构建隔离规则与资产清单，固定哈希；补齐许可证/第三方通知。
 3. **Phase 3 · 检查点**：用 `snapshot({stop:true})` 保存，`createKernel({restore})` 恢复；迁移 `checkpoint-identity`、存储上限和恢复失败测试；验证 256 MiB 客体内存。
 4. **Phase 4 · 文件与网络**：MemoryFs/host mount 接文件面板；custom net backend 接现有连接器；保留 DNS/私网/预算边界；验证断网、恢复后不恢复旧 TCP。

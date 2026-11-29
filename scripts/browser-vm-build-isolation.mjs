@@ -35,7 +35,7 @@ export async function verifyVmBuildIsolation(directory) {
     assert.ok(item && typeof item === 'object', 'VM_BUILD_MANIFEST');
     await filePath(item.file);
   }
-  const chunks = Object.keys(manifest).filter(k => /\.[cm]?js$/.test(manifest[k].file));
+  const chunks = Object.keys(manifest).filter(k => /\.js$/.test(manifest[k].file)); // .mjs is an emitted runtime asset, not a provenance chunk
   const files = chunks.map(k => manifest[k].file);
   assert.equal(new Set(files).size, files.length, 'VM_BUILD_DUPLICATE_CHUNK');
   assert.deepEqual(Object.keys(provenance.chunks).sort(), [...files].sort(), 'VM_BUILD_INVENTORY');

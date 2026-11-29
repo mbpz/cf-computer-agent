@@ -1,15 +1,9 @@
-import { lazy, Suspense, useId, useMemo } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import type { EnvironmentMetadata } from '../../../shared/environments';
 import { Button } from '../../components/ui/button';
 import { frontendText, type LocaleRuntime } from '../../lib/i18n';
-import { useAccountNetworkOwner } from './account-network-boundary';
 import { useEnvironmentVm } from './environment-vm-provider';
 import { VM_SESSION_UNAVAILABLE } from './environment-vm-composition';
-
-// `files-panel.tsx` pulls the VM file/import models, so it must never enter the
-// eager graph: the emitted-module-graph gate rejects lazy-eligible VM modules on
-// the initial chunk. A literal dynamic import keeps the surface in a deferred chunk.
-const FilesPanel = lazy(async () => ({ default: (await import('./files/files-panel')).FilesPanel }));
 
 /** The file surface for one selected environment. It renders only when the
  * account's runtime object exists; start is offered disabled with the reason that
@@ -19,23 +13,38 @@ export function EnvironmentFiles({ environment, locale, onClose }: {
   environment: EnvironmentMetadata; locale: LocaleRuntime; onClose: () => void;
 }) {
   const vm = useEnvironmentVm();
-  const memberId = useAccountNetworkOwner().scope.memberId;
-  const reasonId = useId();
+  const [input, setInput] = useState('');
+  const [error, setError] = useState<string>();
   const t = (key: string) => frontendText(locale, key);
-  const submission = useMemo(() => ({ memberId }), [memberId]);
   if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className="rounded-md border p-4"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;
+  const runtime = vm.runtime;
+  const snapshot = useSyncExternalStore(runtime.subscribe, runtime.getSnapshot);
+  const busy = snapshot.status !== 'idle' && snapshot.status !== 'running' && snapshot.status !== 'failed';
+  const start = async () => { setError(undefined); try { await runtime.start(environment); } catch (cause) { setError(cause instanceof Error ? cause.message : 'VM_START_FAILED'); } };
+  const stop = async () => { setError(undefined); try { await runtime.stop(); } catch (cause) { setError(cause instanceof Error ? cause.message : 'VM_STOP_FAILED'); } };
+  const send = async () => { if (!input || snapshot.status !== 'running') return; try { await runtime.write(input.endsWith('\n') ? input : `${input}\n`); setInput(''); } catch (cause) { setError(cause instanceof Error ? cause.message : 'VM_INPUT_FAILED'); } };
   return <section data-environment-files data-environment-files-for={environment.id} className="space-y-4 rounded-md border p-4">
     <header className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="font-medium">{t('ENV_FILES')} · {environment.name}</h2>
       <Button type="button" variant="outline" data-environment-files-close onClick={onClose}>{t('ENV_FILES_CLOSE')}</Button>
     </header>
-    <div className="space-y-2" data-environment-files-runtime={VM_SESSION_UNAVAILABLE}>
-      <p>{t('ENV_RUNTIME_READY')}</p>
-      <Button type="button" data-vm-start disabled aria-disabled="true" aria-describedby={reasonId}>{t('ENV_START_VM')}</Button>
-      <p id={reasonId} className="text-sm text-muted-foreground">{t('ENV_START_VM_DISABLED')}</p>
+    <div className="space-y-2" data-environment-files-runtime={snapshot.status}>
+      <p>{t(snapshot.status === 'running' ? 'ENV_RUNTIME_RUNNING' : snapshot.status === 'booting' ? 'ENV_VM_BOOTING' : 'ENV_RUNTIME_READY')}</p>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" data-vm-start disabled={busy || snapshot.status === 'running'} aria-disabled={busy || snapshot.status === 'running'} onClick={() => void start()}>{t('ENV_START_VM')}</Button>
+        <Button type="button" variant="outline" data-vm-stop disabled={snapshot.status !== 'running'} onClick={() => void stop()}>{t('ENV_STOP_VM')}</Button>
+      </div>
+      {error && <p role="alert" data-vm-error className="text-sm text-destructive">{error}</p>}
+      {snapshot.status === 'failed' && snapshot.reason && <p role="alert" className="text-sm text-destructive">{snapshot.reason}</p>}
     </div>
-    <Suspense fallback={<p data-environment-files-loading aria-busy="true">{t('ENV_RUNTIME_PREPARING')}</p>}>
-      <FilesPanel runtime={vm.runtime} submission={submission} locale={locale.locale} />
-    </Suspense>
+    <div className="space-y-2" data-vm-terminal aria-busy={snapshot.status === 'booting'}>
+      <pre data-vm-output className="max-h-72 overflow-auto whitespace-pre-wrap rounded-md bg-muted p-3 text-xs">{snapshot.output || t('ENV_TERMINAL_EMPTY')}</pre>
+      <div className="flex gap-2">
+        <input data-vm-input aria-label={t('ENV_TERMINAL_INPUT')} value={input} disabled={snapshot.status !== 'running'} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); void send(); } }} className="min-w-0 flex-1 rounded-md border bg-background px-3 py-2 font-mono text-sm" />
+        <Button type="button" data-vm-send disabled={snapshot.status !== 'running' || !input} onClick={() => void send()}>{t('ENV_TERMINAL_SEND')}</Button>
+      </div>
+      <p className="text-sm text-muted-foreground">{t('ENV_TERMINAL_NETWORK_PENDING')}</p>
+    </div>
+    <p data-environment-files-pending className="text-sm text-muted-foreground">{t('ENV_FILES_PENDING')}</p>
   </section>;
 }
