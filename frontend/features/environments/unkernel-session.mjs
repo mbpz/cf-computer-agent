@@ -65,8 +65,8 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint } = {}) {
       };
       const path = normal(request.path);
       const stat = workspace.stat(path);
-      const typeOf = (value) => value === 'directory' ? 'directory' : value === 'symlink' ? 'symlink' : value === 'file' ? 'file' : 'unsupported';
-      const ensure = (type) => { if (!stat) throw new Error('FILE_NOT_FOUND'); if (stat.type !== type) throw new Error(type === 'directory' ? 'NOT_DIRECTORY' : 'NOT_FILE'); };
+      const typeOf = (value) => value === 'dir' ? 'directory' : value === 'symlink' ? 'symlink' : value === 'file' ? 'file' : 'unsupported';
+      const ensure = (type) => { if (!stat) throw new Error('FILE_NOT_FOUND'); const expected = type === 'directory' ? 'dir' : type; if (stat.type !== expected) throw new Error(type === 'directory' ? 'NOT_DIRECTORY' : 'NOT_FILE'); };
       const { sha256Hex } = await import('./storage/unkernel-checkpoint.mjs');
       let result;
       switch (request.op) {
