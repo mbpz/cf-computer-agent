@@ -14,3 +14,5 @@ scripts/.vm-files-*/
 .wrangler-home
 
 .DS_Store
+
+frontend/public/unkernel/alpine.erofs

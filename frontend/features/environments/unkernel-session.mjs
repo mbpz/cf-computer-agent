@@ -15,7 +15,7 @@ export function createUnkernelSession({ onOutput, onClosed } = {}) {
       import('unkernel/unkernel.wasm?url'),
     ]);
     if (closed) throw new Error('VM_NOT_RUNNING');
-    vm = await createKernel({ kernel: wasm.default, net: false, memoryMiB: 256 });
+    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: false, memoryMiB: 256 });
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
     vm.onOutput((bytes) => emit(outputDecoder.decode(bytes, { stream: true })));
     vm.exited.then(() => {

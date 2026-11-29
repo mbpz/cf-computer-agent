@@ -30,7 +30,7 @@
 ## 后续阶段
 
 1. **Phase 1 · 会话适配器（已完成）**：`unkernel-session.mjs` 已接入 `AccountVmRuntime`，产品页提供 Start/Stop、控制台输出和命令输入；正式站已验证 base shell 启动与 `uname -a`。CSP 已加入 `wasm-unsafe-eval`。文件、网络、检查点仍按后续 Phase 接入。
-2. **Phase 2 · 镜像与构建**：构建 Vite 可托管的 unkernel SDK/worker/资产；自托管 Alpine EROFS；替换构建隔离规则与资产清单，固定哈希；补齐许可证/第三方通知。
+2. **Phase 2 · 镜像与构建（进行中）**：Vite 已托管 unkernel SDK/wasm；新增 `scripts/fetch-unkernel-distro.mjs` 按固定 size/SHA-256 拉取 Alpine EROFS 到构建产物，会话以 `/unkernel/alpine.erofs` 启动；待部署验证 Alpine 提示符与包管理器。
 3. **Phase 3 · 检查点**：用 `snapshot({stop:true})` 保存，`createKernel({restore})` 恢复；迁移 `checkpoint-identity`、存储上限和恢复失败测试；验证 256 MiB 客体内存。
 4. **Phase 4 · 文件与网络**：MemoryFs/host mount 接文件面板；custom net backend 接现有连接器；保留 DNS/私网/预算边界；验证断网、恢复后不恢复旧 TCP。
 5. **Phase 5 · 验收与移除 v86**：用 Ego 在正式/隔离域名跑环境创建→启动→终端→文件→保存/恢复→停止→删除；通过后删除 `v86` 依赖、BIOS/ISO 固定资产和对应测试，更新 G0 证据与功能清单。未通过前保留 v86 作为仅开发回退，不发布双引擎。

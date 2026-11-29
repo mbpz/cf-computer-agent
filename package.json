@@ -54,7 +54,7 @@
     "audit:workbench-domain": "node scripts/workbench-domain-audit.mjs --check",
     "vendor:browser": "node scripts/vendor-browser-deps.mjs",
     "vendor:check": "node scripts/vendor-browser-deps.mjs --check",
-    "build:ui": "vite build --config vite.config.ts && npm run verify:browser-vm:build",
+    "build:ui": "node scripts/fetch-unkernel-distro.mjs && vite build --config vite.config.ts && npm run verify:browser-vm:build",
     "verify:browser-vm:build": "node scripts/browser-vm-build-isolation.mjs frontend/dist",
     "test:browser-vm:build": "node --import ./scripts/browser-vm-dom-preload.mjs --test scripts/browser-vm-build-isolation.test.mjs",
     "build:secrets": "node scripts/build-secrets.mjs frontend/dist",
