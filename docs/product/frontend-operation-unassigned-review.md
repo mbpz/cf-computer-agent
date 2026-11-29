@@ -640,7 +640,7 @@ App 级瞬时反馈通道。`ToastProvider` 在已认证分支挂载一次，`us
 - `frontend/features/environments/account-vm-runtime.mjs`: `5cfd8db87089437abd4e0c2edcc667b973ee4e57f9a0806886e7dcf326ff3c8d`
 - `frontend/features/environments/authenticated-vm-runtime.ts`: `f81bc382e47709dd818a3209b5974c53f87487821bebea8ab3112c2f687c4bf2`
 - `frontend/features/environments/connector-session.mjs`: `4bea623fd47128568d112e9cfa26ecdc90f114a6572e536b08d49f4537cc5269`
-- `frontend/features/environments/environment-files-surface.tsx`: `e62debb8f4433a4e4641902c79e7328ca101ff69884cd7934ada71e7497a97d1`
+- `frontend/features/environments/environment-files-surface.tsx`: `7e5924ce41f5ee696cfecafaf5c4ad08ec7d85e7ff00ec2a7dc01176cf796b36`
 - `frontend/features/environments/environment-vm-composition.ts`: `ecc747316d2e3c924bb91e7c55d87c24cfd2a7b74558e4bb9fc7c005612d87df`
 - `frontend/features/environments/storage/unkernel-checkpoints.mjs`: `5152ba0c8e7b6e4977e69fe582eefbb8ccfe05d506ea7b4fbe8a2abb300feca7`
 - `frontend/features/environments/environments-page.tsx`: `92d29c2f586d2de028cfec425826274c752c364b859b9e4c597547f51a055d78`

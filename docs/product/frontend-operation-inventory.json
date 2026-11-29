@@ -3119,16 +3119,16 @@
         "frontend/components/ui/pagination.tsx:73:37",
         "frontend/components/ui/pagination.tsx:74:5",
         "frontend/components/ui/skeleton.tsx:18:3",
-        "frontend/features/environments/environment-files-surface.tsx:20:37",
-        "frontend/features/environments/environment-files-surface.tsx:32:7",
-        "frontend/features/environments/environment-files-surface.tsx:37:9",
-        "frontend/features/environments/environment-files-surface.tsx:38:9",
-        "frontend/features/environments/environment-files-surface.tsx:39:9",
-        "frontend/features/environments/environment-files-surface.tsx:40:9",
-        "frontend/features/environments/environment-files-surface.tsx:43:17",
-        "frontend/features/environments/environment-files-surface.tsx:44:59",
-        "frontend/features/environments/environment-files-surface.tsx:49:9",
-        "frontend/features/environments/environment-files-surface.tsx:50:9",
+        "frontend/features/environments/environment-files-surface.tsx:25:37",
+        "frontend/features/environments/environment-files-surface.tsx:37:7",
+        "frontend/features/environments/environment-files-surface.tsx:42:9",
+        "frontend/features/environments/environment-files-surface.tsx:43:9",
+        "frontend/features/environments/environment-files-surface.tsx:44:9",
+        "frontend/features/environments/environment-files-surface.tsx:45:9",
+        "frontend/features/environments/environment-files-surface.tsx:48:17",
+        "frontend/features/environments/environment-files-surface.tsx:49:59",
+        "frontend/features/environments/environment-files-surface.tsx:54:9",
+        "frontend/features/environments/environment-files-surface.tsx:55:9",
         "frontend/features/environments/environment-manager.ts:42:3",
         "frontend/features/environments/environment-manager.ts:51:51",
         "frontend/features/environments/environment-rename-dialog.tsx:45:5",
@@ -37281,10 +37281,10 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:20:37",
+      "id": "frontend/features/environments/environment-files-surface.tsx:25:37",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 20,
+      "line": 25,
       "column": 37,
       "kind": "jsx",
       "tag": "section",
@@ -37308,10 +37308,10 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:32:7",
+      "id": "frontend/features/environments/environment-files-surface.tsx:37:7",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 32,
+      "line": 37,
       "column": 7,
       "kind": "jsx",
       "tag": "Button",
@@ -37337,10 +37337,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:37:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:42:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 37,
+      "line": 42,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37367,10 +37367,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:38:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:43:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 38,
+      "line": 43,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37397,10 +37397,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:39:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:44:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 39,
+      "line": 44,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37427,10 +37427,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:40:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:45:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 40,
+      "line": 45,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37457,10 +37457,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:43:17",
+      "id": "frontend/features/environments/environment-files-surface.tsx:48:17",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 43,
+      "line": 48,
       "column": 17,
       "kind": "jsx",
       "tag": "p",
@@ -37489,10 +37489,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:44:59",
+      "id": "frontend/features/environments/environment-files-surface.tsx:49:59",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 44,
+      "line": 49,
       "column": 59,
       "kind": "jsx",
       "tag": "p",
@@ -37520,10 +37520,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:49:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:54:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 49,
+      "line": 54,
       "column": 9,
       "kind": "jsx",
       "tag": "Input",
@@ -37559,10 +37559,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:50:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:55:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 50,
+      "line": 55,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",

@@ -2364,16 +2364,16 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 
 | 位置 / 所有者 | 控件 / 事件 / 标签 | handler 或导航 | 状态 / 二级操作上下文 |
 | --- | --- | --- | --- |
-| 20:37 EnvironmentFiles | section  |  | aria-busy=vm.status === 'preparing'; {"kind":"branch","expression":"vm.status !== 'ready'","branch":"true"} |
-| 32:7 EnvironmentFiles | Button t('ENV_FILES_CLOSE') | onClick=onClose; type="button" | earlier return: vm.status !== 'ready' |
-| 37:9 EnvironmentFiles | Button t('ENV_START_VM') | onClick=() =&gt; void start(); type="button" | disabled=busy &#124;&#124; snapshot.status === 'running'; aria-disabled=busy &#124;&#124; snapshot.status === 'running'; earlier return: vm.status !== 'ready' |
-| 38:9 EnvironmentFiles | Button t('ENV_STOP_VM') | onClick=() =&gt; void stop(); type="button" | disabled=snapshot.status !== 'running'; earlier return: vm.status !== 'ready' |
-| 39:9 EnvironmentFiles | Button t('ENV_SAVE_VM') | onClick=() =&gt; void save(); type="button" | disabled=snapshot.status !== 'running' &#124;&#124; busy &#124;&#124; environment.type !== 'personal'; earlier return: vm.status !== 'ready' |
-| 40:9 EnvironmentFiles | Button t('ENV_RESTORE_VM') | onClick=() =&gt; void restore(); type="button" | disabled=busy &#124;&#124; snapshot.status === 'running' &#124;&#124; environment.type !== 'personal'; earlier return: vm.status !== 'ready' |
-| 43:17 EnvironmentFiles | p error |  | {"kind":"logical","expression":"error","operator":"&&"}; earlier return: vm.status !== 'ready' |
-| 44:59 EnvironmentFiles | p snapshot.reason |  | {"kind":"logical","expression":"snapshot.status === 'failed' && snapshot.reason","operator":"&&"}; earlier return: vm.status !== 'ready' |
-| 49:9 EnvironmentFiles | Input  | onChange=setInput; onKeyDown=event =&gt; { if (event.key === 'Enter') { event.preventDefault(); void send(); } } | disabled=snapshot.status !== 'running'; {"kind":"container","tag":"div","attributes":{"aria-busy":"snapshot.status === 'booting'"}}; earlier return: vm.statu… |
-| 50:9 EnvironmentFiles | Button t('ENV_TERMINAL_SEND') | onClick=() =&gt; void send(); type="button" | disabled=snapshot.status !== 'running' &#124;&#124; !input; {"kind":"container","tag":"div","attributes":{"aria-busy":"snapshot.status === 'booting'"}}; earl… |
+| 25:37 EnvironmentFiles | section  |  | aria-busy=vm.status === 'preparing'; {"kind":"branch","expression":"vm.status !== 'ready'","branch":"true"} |
+| 37:7 EnvironmentFiles | Button t('ENV_FILES_CLOSE') | onClick=onClose; type="button" | earlier return: vm.status !== 'ready' |
+| 42:9 EnvironmentFiles | Button t('ENV_START_VM') | onClick=() =&gt; void start(); type="button" | disabled=busy &#124;&#124; snapshot.status === 'running'; aria-disabled=busy &#124;&#124; snapshot.status === 'running'; earlier return: vm.status !== 'ready' |
+| 43:9 EnvironmentFiles | Button t('ENV_STOP_VM') | onClick=() =&gt; void stop(); type="button" | disabled=snapshot.status !== 'running'; earlier return: vm.status !== 'ready' |
+| 44:9 EnvironmentFiles | Button t('ENV_SAVE_VM') | onClick=() =&gt; void save(); type="button" | disabled=snapshot.status !== 'running' &#124;&#124; busy &#124;&#124; environment.type !== 'personal'; earlier return: vm.status !== 'ready' |
+| 45:9 EnvironmentFiles | Button t('ENV_RESTORE_VM') | onClick=() =&gt; void restore(); type="button" | disabled=busy &#124;&#124; snapshot.status === 'running' &#124;&#124; environment.type !== 'personal'; earlier return: vm.status !== 'ready' |
+| 48:17 EnvironmentFiles | p error |  | {"kind":"logical","expression":"error","operator":"&&"}; earlier return: vm.status !== 'ready' |
+| 49:59 EnvironmentFiles | p snapshot.reason |  | {"kind":"logical","expression":"snapshot.status === 'failed' && snapshot.reason","operator":"&&"}; earlier return: vm.status !== 'ready' |
+| 54:9 EnvironmentFiles | Input  | onChange=setInput; onKeyDown=event =&gt; { if (event.key === 'Enter') { event.preventDefault(); void send(); } } | disabled=snapshot.status !== 'running'; {"kind":"container","tag":"div","attributes":{"aria-busy":"snapshot.status === 'booting'"}}; earlier return: vm.statu… |
+| 55:9 EnvironmentFiles | Button t('ENV_TERMINAL_SEND') | onClick=() =&gt; void send(); type="button" | disabled=snapshot.status !== 'running' &#124;&#124; !input; {"kind":"container","tag":"div","attributes":{"aria-busy":"snapshot.status === 'booting'"}}; earl… |
 
 ## frontend/features/environments/environment-manager.ts
 
