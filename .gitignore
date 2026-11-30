@@ -16,3 +16,5 @@ scripts/.vm-files-*/
 .DS_Store
 
 frontend/public/unkernel/alpine.erofs
+
+.connector/

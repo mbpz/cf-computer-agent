@@ -1,4 +1,5 @@
 import { ConnectorAuthorizationsService, type ConnectorAuthorizationConfig } from "./environments/connector-authorizations";
+import { connectorConfigFromEnv } from "./environments/connector-env";
 import { ConnectorAuthorityRepository } from "./environments/connector-authority-repository";
 import { routeConnectorAuthorizationsApi, routeConnectorConsumption } from "./routes/connector-authorizations";
 import { InboxTaskPromotion } from "./inbox/task-promotion";
@@ -182,10 +183,15 @@ export function createApp(dependencies: AppDependencies = {}): ExportedHandler<E
       configureCanonicalOrigin((env as Env & { PUBLIC_ORIGIN?: string }).PUBLIC_ORIGIN);
       const context = createRequestContext(request);
       const url = new URL(request.url);
+      const connectorAuthorization = dependencies.connectorAuthorization
+        ?? await connectorConfigFromEnv((env as Env & { CONNECTOR_AUTHORIZATION?: string }).CONNECTOR_AUTHORIZATION);
+      const requestDependencies = connectorAuthorization === dependencies.connectorAuthorization
+        ? dependencies
+        : { ...dependencies, ...(connectorAuthorization ? { connectorAuthorization } : {}) };
 
       try {
         if (url.pathname.startsWith("/auth/")) {
-          const services = createRequestServices(env, ctx, context, dependencies);
+          const services = createRequestServices(env, ctx, context, requestDependencies);
           try {
             const response = await routeAuth(request, url, context, services);
             if (!response) throw new AppError("NOT_FOUND", "Not found", 404);
@@ -207,7 +213,7 @@ export function createApp(dependencies: AppDependencies = {}): ExportedHandler<E
           return withAssetSecurityHeaders(await env.ASSETS.fetch(assetRequest), context.requestId, request);
         }
 
-        const services = createRequestServices(env, ctx, context, dependencies);
+        const services = createRequestServices(env, ctx, context, requestDependencies);
         try {
           if (url.pathname === "/api/auth/providers") {
             if (request.method !== "GET") return methodNotAllowed("GET", context);
