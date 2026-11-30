@@ -646,7 +646,7 @@ function withAssetSecurityHeaders(response: Response, requestId: string, request
   // relying on default-src (which would block the beacon at the browser).
   headers.set(
     "content-security-policy",
-    "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'",
+    "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval'; connect-src 'self' ws://127.0.0.1:*; base-uri 'none'; object-src 'none'; frame-ancestors 'none'",
   );
   headers.set("referrer-policy", "no-referrer");
   headers.set("x-content-type-options", "nosniff");

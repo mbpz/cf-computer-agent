@@ -25,7 +25,7 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint, net } = 
       for (const file of decoded.files) workspace.writeFile(file.path, file.data);
     }
     if (closed) throw new Error('VM_NOT_RUNNING');
-    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: net ?? false, memoryMiB: 256, mounts: { '/mnt/work': workspace }, ...(restore ? { restore } : {}) });
+    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', ...(net ? { net, worker: false } : { net: false }), memoryMiB: 256, mounts: { '/mnt/work': workspace }, ...(restore ? { restore } : {}) });
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
     // The distro boots a real init rather than a console shell; use a PTY for
     // the interactive session while keeping kernel boot output visible.
@@ -47,6 +47,7 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint, net } = 
     return vm;
   })();
   booting = ready.catch((error) => {
+    console.error('[unkernel boot failed]', error);
     if (!closed) emit(`\n[unkernel boot failed] ${error instanceof Error ? error.message : String(error)}\n`);
     if (!closed) onClosed();
     throw error;
