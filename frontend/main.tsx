@@ -11,7 +11,11 @@ declare const document: {
 const root = document.getElementById("root");
 if (!root) throw new Error("FRONTEND_ROOT_MISSING");
 if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
-  void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => undefined);
+  // Check for the shell worker immediately; the v3 worker deletes every older
+  // cache, including assets and error responses cached by v2.
+  void navigator.serviceWorker.register("/sw.js", { scope: "/" })
+    .then((registration) => registration.update())
+    .catch(() => undefined);
 }
   createRoot(root as Parameters<typeof createRoot>[0]).render(
   <StrictMode>
