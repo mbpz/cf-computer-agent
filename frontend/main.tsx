@@ -12,8 +12,14 @@ const root = document.getElementById("root");
 if (!root) throw new Error("FRONTEND_ROOT_MISSING");
 if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
   // Check for the shell worker immediately; the v3 worker deletes every older
-  // cache, including assets and error responses cached by v2.
-  void navigator.serviceWorker.register("/sw.js", { scope: "/" })
+  // cache, including assets and error responses cached by v2. Reload once after a
+  // controller change so a page controlled by the old worker stops using its cache.
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (sessionStorage.getItem("memory-garden-sw-reloaded") === "1") return;
+    sessionStorage.setItem("memory-garden-sw-reloaded", "1");
+    location.reload();
+  });
+  void navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" })
     .then((registration) => registration.update())
     .catch(() => undefined);
 }

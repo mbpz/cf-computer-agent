@@ -30,7 +30,7 @@ export function EnvironmentFiles({ environment, locale, onClose }: {
   const [input, setInput] = useState('');
   const [error, setError] = useState<string>();
   const t = (key: string) => frontendText(locale, key);
-  if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className="rounded-md border p-4"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;
+  if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className="rounded-md border p-4"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p>{vm.status === 'unavailable' && <p data-vm-unavailable-reason className="text-xs text-muted-foreground">{vm.reason}</p>}</section>;
   const runtime = vm.runtime;
   const snapshot = useSyncExternalStore(runtime.subscribe, runtime.getSnapshot);
   const busy = snapshot.status !== 'idle' && snapshot.status !== 'running' && snapshot.status !== 'failed';
