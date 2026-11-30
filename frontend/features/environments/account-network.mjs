@@ -132,7 +132,7 @@ export function createAccountVmNetwork({ environmentId, scope, isCurrent, events
       const authority = validateAuthority(reserved?.authority, account.origin);
       if (authority.generation !== expectedGeneration + 1 || authority.connectorId !== connectorId || authority.state !== 'active') throw error('INVALID_AUTHORITY');
       const binding = { runtimeId: authority.runtimeId, generation: authority.generation };
-      await lifecycle.connect({ ...binding, async open({ signal, onClose }) {
+      await lifecycle.connect({ ...binding, open({ signal, onClose }) {
         const authorize = async () => ({ url: `ws://127.0.0.1:${port}/connector`, pairingCode,
           ticket: ticket(await request(attempt, 'connector-tickets', { ...binding, operationId: operationId() })) });
         const renewTicket = async (lease, leaseSignal) => ticket(await request(attempt, 'connector-renewals', {
@@ -141,7 +141,6 @@ export function createAccountVmNetwork({ environmentId, scope, isCurrent, events
         attempt.session = engine === 'unkernel'
           ? createUnkernelConnectorSession({ signal, onClose, NativeWebSocket, clock, authorize, renewTicket })
           : createVmConnectorSession({ signal, onClose, NativeWebSocket, clock, authorize, renewTicket });
-        if (engine === 'unkernel') await attempt.session.ready;
         return attempt.session;
       } });
       if (engine === 'unkernel' && attempt.session) await attempt.session.ready;
