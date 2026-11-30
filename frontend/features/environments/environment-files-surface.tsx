@@ -69,7 +69,7 @@ export function EnvironmentFiles({ environment, locale, onClose }: {
         <Button type="button" variant="outline" data-vm-restore disabled={busy || snapshot.status === 'running' || environment.type !== 'personal'} onClick={() => void start(true)}>{t('ENV_RESTORE_VM')}</Button>
       </div>
       {snapshot.savedAt && <p data-vm-saved-at className="text-xs text-muted-foreground">{t('ENV_SAVED_AT')}: {snapshot.savedAt}</p>}
-      {error && <p role="alert" data-vm-error className="text-sm text-destructive">{error}</p>}
+      {error && <p role="alert" data-vm-error className="text-sm text-destructive">{error === 'NETWORK_CANCELLED' ? t('ENV_NETWORK_LOCAL_ACCESS') : error}</p>}
       {snapshot.status === 'failed' && snapshot.reason && <p role="alert" className="text-sm text-destructive">{snapshot.reason}</p>}
     </div>
     <div className="space-y-2 rounded-md border p-3" data-vm-network>
