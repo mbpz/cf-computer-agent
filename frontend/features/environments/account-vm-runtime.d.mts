@@ -12,10 +12,10 @@ export interface AccountVmRuntime {
   getSnapshot(): VmRuntimeSnapshot; subscribe(listener: () => void): () => void;
   file(input: FileRequest): Promise<FileResult>;
   save(): Promise<CheckpointReceipt>; saveAndStop(): Promise<CheckpointReceipt>;
-  start(environment: RuntimeEnvironment, options?:{restore?:boolean;revision?:number}): Promise<void>; stop(): Promise<void>; write(text: string): Promise<void>;
+  start(environment: RuntimeEnvironment, options?:{restore?:boolean;revision?:number;net?:unknown}): Promise<void>; stop(): Promise<void>; write(text: string): Promise<void>;
 }
 export function createAccountVmRuntime(options: {
   owner: AccountNetworkOwner; checkpoints?:CheckpointStore; autoSaveMs?:number; locks?: Pick<LockManager, 'request'> | null; bootTimeoutMs?: number;
   beforeStart?(options: {environment: RuntimeEnvironment; signal: AbortSignal}): Promise<void>;
-  createSession(options: {environment: RuntimeEnvironment; checkpoint?:Checkpoint; onOutput(text: string): void; onClosed(): void}): VmSession;
+  createSession(options: {environment: RuntimeEnvironment; checkpoint?:Checkpoint; net?:unknown; onOutput(text: string): void; onClosed(): void}): VmSession;
 }): AccountVmRuntime;

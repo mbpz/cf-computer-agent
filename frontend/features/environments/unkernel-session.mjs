@@ -2,7 +2,7 @@
 // remain fail-closed until their own phases land.
 let outputDecoder = new TextDecoder();
 
-export function createUnkernelSession({ onOutput, onClosed, checkpoint } = {}) {
+export function createUnkernelSession({ onOutput, onClosed, checkpoint, net } = {}) {
   if (typeof onOutput !== 'function' || typeof onClosed !== 'function') throw new Error('INVALID_SESSION');
   let vm = null;
   let workspace = null;
@@ -25,7 +25,7 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint } = {}) {
       for (const file of decoded.files) workspace.writeFile(file.path, file.data);
     }
     if (closed) throw new Error('VM_NOT_RUNNING');
-    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: false, memoryMiB: 256, mounts: { '/mnt/work': workspace }, ...(restore ? { restore } : {}) });
+    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', net: net ?? false, memoryMiB: 256, mounts: { '/mnt/work': workspace }, ...(restore ? { restore } : {}) });
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
     // The distro boots a real init rather than a console shell; use a PTY for
     // the interactive session while keeping kernel boot output visible.

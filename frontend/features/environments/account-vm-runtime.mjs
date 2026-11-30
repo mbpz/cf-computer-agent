@@ -73,7 +73,7 @@ export function createAccountVmRuntime({ owner, locks = globalThis.navigator?.lo
   const runtime = {
     getSnapshot: () => snapshot,
     subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
-    async start(environment, {restore = false, revision} = {}) {
+    async start(environment, {restore = false, revision, net} = {}) {
       if (!environment || environment.memberId !== owner.scope.memberId || !['personal', 'temporary'].includes(environment.type)) throw new Error('INVALID_ENVIRONMENT');
       owner.assertEnvironment(environment.id);
       if (typeof restore !== 'boolean' || revision !== undefined && (!restore || !Number.isSafeInteger(revision) || revision < 1 || revision >= Number.MAX_SAFE_INTEGER)) throw Error('INVALID_RESTORE');
@@ -81,7 +81,7 @@ export function createAccountVmRuntime({ owner, locks = globalThis.navigator?.lo
       if (restore && !checkpoints) throw Error('CHECKPOINT_STORAGE_UNAVAILABLE');
       if (!locks?.request) throw new Error('LOCKS_UNAVAILABLE');
       if (current) throw new Error('VM_BUSY');
-      const run = { environment: Object.freeze({ ...environment }), started: deferred(), release: deferred(), factoryDone: deferred(), cancelled: false, creating: false, files: new Set(), operation: new AbortController(), cancelWait: deferred(), revision: 0 };
+      const run = { environment: Object.freeze({ ...environment }), net, started: deferred(), release: deferred(), factoryDone: deferred(), cancelled: false, creating: false, files: new Set(), operation: new AbortController(), cancelWait: deferred(), revision: 0 };
       current = run;
       publish({ status: 'acquiring', environmentId: environment.id, output: '', reason: '', savedAt: undefined, restoredRevision: undefined });
       // Start through a microtask so even a throwing lock implementation is caught.
@@ -132,6 +132,7 @@ export function createAccountVmRuntime({ owner, locks = globalThis.navigator?.lo
         try {
           run.session = createSession({
             environment: run.environment,
+            ...(net ? { net } : {}),
             ...(restored ? {checkpoint:restored.checkpoint} : {}),
             onOutput(text) { if (live(run) && typeof text === 'string') publish({ output: (snapshot.output + text).slice(-OUTPUT_LIMIT) }); },
             onClosed() { if (live(run)) void halt(run, 'WORKER_CLOSED').catch(() => {}); },

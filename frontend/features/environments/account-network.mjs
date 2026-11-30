@@ -1,5 +1,5 @@
 import { createVmNetworkLifecycle } from './network-lifecycle.mjs';
-import { createVmConnectorSession } from './connector-session.mjs';
+import { createUnkernelConnectorSession, createVmConnectorSession } from './connector-session.mjs';
 
 const systemClock = {
   monotonicNow: () => performance.now(), wallNow: () => Date.now(),
@@ -59,7 +59,7 @@ function validateAuthority(value, origin) {
  */
 export function createAccountVmNetwork({ environmentId, scope, isCurrent, events,
   requester = fetch, NativeWebSocket, clock = systemClock, onState = () => {},
-  operationId = () => crypto.randomUUID() }) {
+  operationId = () => crypto.randomUUID(), engine = 'v86' }) {
   if (!identifier(environmentId) || !object(scope) || !identifier(scope.memberId)
     || !Number.isSafeInteger(scope.sessionEpoch) || scope.sessionEpoch < 0
     || typeof isCurrent !== 'function' || typeof scope.origin !== 'string'
@@ -132,16 +132,19 @@ export function createAccountVmNetwork({ environmentId, scope, isCurrent, events
       const authority = validateAuthority(reserved?.authority, account.origin);
       if (authority.generation !== expectedGeneration + 1 || authority.connectorId !== connectorId || authority.state !== 'active') throw error('INVALID_AUTHORITY');
       const binding = { runtimeId: authority.runtimeId, generation: authority.generation };
-      await lifecycle.connect({ ...binding, open({ signal, onClose }) {
-        attempt.session = createVmConnectorSession({ signal, onClose, NativeWebSocket, clock,
-          authorize: async () => ({ url: `ws://127.0.0.1:${port}/connector`, pairingCode,
-            ticket: ticket(await request(attempt, 'connector-tickets', { ...binding, operationId: operationId() })) }),
-          renewTicket: async (lease, leaseSignal) => ticket(await request(attempt, 'connector-renewals', {
-            ...binding, leaseId: lease.leaseId, operationId: operationId(),
-          }, leaseSignal)),
-        });
+      await lifecycle.connect({ ...binding, async open({ signal, onClose }) {
+        const authorize = async () => ({ url: `ws://127.0.0.1:${port}/connector`, pairingCode,
+          ticket: ticket(await request(attempt, 'connector-tickets', { ...binding, operationId: operationId() })) });
+        const renewTicket = async (lease, leaseSignal) => ticket(await request(attempt, 'connector-renewals', {
+          ...binding, leaseId: lease.leaseId, operationId: operationId(),
+        }, leaseSignal));
+        attempt.session = engine === 'unkernel'
+          ? createUnkernelConnectorSession({ signal, onClose, NativeWebSocket, clock, authorize, renewTicket })
+          : createVmConnectorSession({ signal, onClose, NativeWebSocket, clock, authorize, renewTicket });
+        if (engine === 'unkernel') await attempt.session.ready;
         return attempt.session;
       } });
+      if (engine === 'unkernel' && attempt.session) await attempt.session.ready;
       assertCurrent(attempt);
       attempt.established = true;
       clock.clearTimer(attempt.timer);
@@ -156,13 +159,18 @@ export function createAccountVmNetwork({ environmentId, scope, isCurrent, events
   function attach(machine) {
     if (!active) throw error('NETWORK_NOT_READY');
     assertCurrent(active);
-    active.session?.attach(machine);
+    if (!active.session?.attach) throw error('NETWORK_ENGINE_UNSUPPORTED');
+    active.session.attach(machine);
     if (!active?.session) throw error('NETWORK_NOT_READY');
+  }
+  function backend() {
+    if (!active?.session || !active.session.backend) throw error('NETWORK_NOT_READY');
+    return active.session.backend;
   }
   const offline = () => stop('browser-offline');
   const pagehide = () => stop('page-hidden', true);
   events?.addEventListener('offline', offline);
   events?.addEventListener('pagehide', pagehide);
-  return Object.freeze({ connect, attach, disconnect: () => stop('user-disconnect'),
+  return Object.freeze({ connect, attach, backend, disconnect: () => stop('user-disconnect'),
     beforeRestore: () => stop('snapshot-restore'), dispose: () => stop('disposed', true), get state() { return state; } });
 }

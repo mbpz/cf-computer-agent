@@ -7,7 +7,7 @@ let epoch = 0;
  * Disposal is terminal, including failed logout. A new verified session must
  * create a fresh owner; old callbacks and handles are never revived.
  */
-export function createAccountNetworkOwner({ origin, memberId, events, requester, NativeWebSocket, clock, createChannel }) {
+export function createAccountNetworkOwner({ origin, memberId, events, requester, NativeWebSocket, clock, createChannel, engine = 'unkernel' }) {
   if (typeof origin !== 'string' || !/^https?:\/\/[^/]+$/.test(origin)
     || new URL(origin).origin !== origin || typeof memberId !== 'string'
     || !/^[A-Za-z0-9_-]{1,128}$/.test(memberId)) throw new Error('INVALID_SCOPE');
@@ -54,7 +54,7 @@ export function createAccountNetworkOwner({ origin, memberId, events, requester,
       assertEnvironment(environmentId, 'INVALID_SCOPE');
       if (!networks.has(environmentId)) networks.set(environmentId, createAccountVmNetwork({
         environmentId, scope, isCurrent: candidate => !controller.signal.aborted && candidate.sessionEpoch === scope.sessionEpoch,
-        events, requester, NativeWebSocket, clock,
+        events, requester, NativeWebSocket, clock, engine,
       }));
       return networks.get(environmentId);
     },

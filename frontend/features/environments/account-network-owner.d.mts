@@ -3,6 +3,7 @@ export interface AccountNetworkHandle {
   readonly state: Readonly<{status: string; reason: string}>;
   connect(input: {port: number; connectorId: string; pairingCode: string}): Promise<Readonly<{status: string; reason: string}>>;
   attach(machine: unknown): void;
+  backend(): unknown;
   disconnect(): void;
   beforeRestore(): void;
   dispose(): void;
@@ -23,4 +24,5 @@ export function createAccountNetworkOwner(options: {
   createChannel?: (name: string) => Pick<BroadcastChannel, 'postMessage' | 'close' | 'addEventListener' | 'removeEventListener'>;
   requester?: typeof fetch; NativeWebSocket?: typeof WebSocket;
   clock?: {monotonicNow(): number; wallNow(): number; setTimer(fn: () => void, ms: number): unknown; clearTimer(id: unknown): void};
+  engine?: 'v86' | 'unkernel';
 }): AccountNetworkOwner;

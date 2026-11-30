@@ -2,6 +2,7 @@ export interface UnkernelSessionOptions {
   onOutput(text: string): void;
   onClosed(): void;
   checkpoint?: import('./storage/checkpoints.mjs').Checkpoint;
+  net?: unknown;
 }
 export interface UnkernelSession {
   readonly ready: Promise<void>;
