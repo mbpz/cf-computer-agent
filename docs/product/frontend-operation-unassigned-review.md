@@ -385,8 +385,8 @@ Wave 4 之后本文件已无 import（shell 改用 beUI 的 `motion/popover.tsx`
 | 源码坐标 | 分类 | 触发/可见条件 | 行为与边界 |
 | --- | --- | --- | --- |
 | `frontend/features/environments/account-network.mjs:16:5` | vm-not-mounted | 显式网络连接流程调用 cancellable，传入未终止 signal | abort 拒绝等待的异步操作，取消后拒绝迟到结果。 |
-| `frontend/features/environments/account-network.mjs:164:3` | vm-not-mounted | 未来 network 工厂被调用且 events 存在 | offline 停止当前网络；不自动重连。 |
-| `frontend/features/environments/account-network.mjs:165:3` | vm-not-mounted | 未来 network 工厂被调用且 events 存在 | pagehide 终止实例；不保留可复用旧会话。 |
+| `frontend/features/environments/account-network.mjs:172:3` | vm-not-mounted | 未来 network 工厂被调用且 events 存在 | offline 停止当前网络；不自动重连。 |
+| `frontend/features/environments/account-network.mjs:173:3` | vm-not-mounted | 未来 network 工厂被调用且 events 存在 | pagehide 终止实例；不保留可复用旧会话。 |
 
 ## `frontend/features/environments/account-vm-runtime.mjs`（1）
 
@@ -404,13 +404,14 @@ Wave 4 之后本文件已无 import（shell 改用 beUI 的 `motion/popover.tsx`
 | --- | --- | --- | --- |
 | `frontend/features/environments/authenticated-vm-runtime.ts:43:9` | vm-runtime-unshipped | 显式 start/restore 进入 beforeStart（本版本 start 无法成功），合并 signal 被取消/超时 | 拒绝 authority 查询等待；401/403 撤销 owner，finally 清计时器/监听器；未成功校验不读本地 VM bytes。 |
 
-## `frontend/features/environments/connector-session.mjs`（1）
+## `frontend/features/environments/connector-session.mjs`（2）
 
 由 [source:frontend/features/environments/account-network.mjs] 在显式 connect/open 中创建，继承该工厂尚未被正式页面调用的边界。不是浏览器打开页面即联网。
 
 | 源码坐标 | 分类 | 触发/可见条件 | 行为与边界 |
 | --- | --- | --- | --- |
-| `frontend/features/environments/connector-session.mjs:24:2` | vm-not-mounted | 显式创建连接器会话并取得 lifecycle signal | abort 执行会话清理；不能把监听器注册当作握手、外网转发或设备授权成功。 |
+| `frontend/features/environments/connector-session.mjs:25:2` | vm-not-mounted | 显式创建连接器会话并取得 lifecycle signal | abort 执行会话清理；不能把监听器注册当作握手、外网转发或设备授权成功。 |
+| `frontend/features/environments/connector-session.mjs:66:2` | vm-not-mounted | unkernel connector session 显式创建并取得 lifecycle signal | abort 关闭 NetBackend/client；不能把监听器注册当作 DNS、TCP 或设备授权成功。 |
 
 ## `frontend/features/environments/files/asset-import-panel.tsx`（21）
 
@@ -635,12 +636,12 @@ App 级瞬时反馈通道。`ToastProvider` 在已认证分支挂载一次，`us
 - `frontend/components/ui/button.tsx`: `13861f82b8222d50039381ec724df08c53d8c0c426b822027b54735463274d58`
 - `frontend/components/ui/card.tsx`: `972713b38d5e780ff782072f1a57f10e0b7aa07b0aff8e89b42fbdf7a7353b0c`
 - `frontend/features/environments/account-network-boundary.tsx`: `9835f50b5387cc2173e47a5dd4c4f85e0f64ec419d88926578b262bf971716b2`
-- `frontend/features/environments/account-network-owner.mjs`: `06943c97426e9b8df13e267ff0f668bbc2e3c80445905d2ac3a76591593f735f`
-- `frontend/features/environments/account-network.mjs`: `9e954525f93dc3b37b5d3d5b7755ad4c6c9d1ef56d6312337072299d9680501b`
-- `frontend/features/environments/account-vm-runtime.mjs`: `c5c4f79df64f431df571b38c9ad732cb1e42842bff2702f085ac58d49f4dac71`
+- `frontend/features/environments/account-network-owner.mjs`: `559f7cb238194b18a2345057c0457a56785888cb3f606c4b6d3a677e0c9c4be8`
+- `frontend/features/environments/account-network.mjs`: `218fc9f7614cf5206de547b8496142c732a94787633be94a6775555059f09188`
+- `frontend/features/environments/account-vm-runtime.mjs`: `c1f510744fe386a42534c819179e90f9d337bcd61f0ee13813d1f0c6734fc18c`
 - `frontend/features/environments/authenticated-vm-runtime.ts`: `f81bc382e47709dd818a3209b5974c53f87487821bebea8ab3112c2f687c4bf2`
-- `frontend/features/environments/connector-session.mjs`: `4bea623fd47128568d112e9cfa26ecdc90f114a6572e536b08d49f4537cc5269`
-- `frontend/features/environments/environment-files-surface.tsx`: `7e5924ce41f5ee696cfecafaf5c4ad08ec7d85e7ff00ec2a7dc01176cf796b36`
+- `frontend/features/environments/connector-session.mjs`: `aa6965d9351d857beffbb77ff004be3d6d8c545d1a49e205530aea83f38f3287`
+- `frontend/features/environments/environment-files-surface.tsx`: `b92fd26851ae49047703096bd81a7fb521f8444bbe0ee606a56c8249eadaa228`
 - `frontend/features/environments/environment-vm-composition.ts`: `ecc747316d2e3c924bb91e7c55d87c24cfd2a7b74558e4bb9fc7c005612d87df`
 - `frontend/features/environments/storage/unkernel-checkpoints.mjs`: `5152ba0c8e7b6e4977e69fe582eefbb8ccfe05d506ea7b4fbe8a2abb300feca7`
 - `frontend/features/environments/environments-page.tsx`: `92d29c2f586d2de028cfec425826274c752c364b859b9e4c597547f51a055d78`

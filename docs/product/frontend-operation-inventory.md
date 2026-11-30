@@ -7,7 +7,7 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 自定义组件回调可能是状态通知而非用户操作；spread、动态菜单数据、跨组件条件传播、门户/第三方控件、createElement/innerHTML 动态生成的控件及 CSS 可见性需人工展开。未求值条件，不承诺列出所有运行时状态组合。
 运行 `npm run audit:frontend-operations` 验证无漂移；只有有意更新证据才运行 `npm run inventory:frontend-operations`。
 
-源码文件：485；操作/转发候选：1831。无候选文件也逐一列出，防止静默遗漏扫描范围。
+源码文件：485；操作/转发候选：1835。无候选文件也逐一列出，防止静默遗漏扫描范围。
 
 | 源文件 | 候选数 |
 | --- | ---: |
@@ -241,10 +241,10 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 | frontend/features/environments/account-network.mjs | 3 |
 | frontend/features/environments/account-vm-runtime.mjs | 1 |
 | frontend/features/environments/authenticated-vm-runtime.ts | 1 |
-| frontend/features/environments/connector-session.mjs | 1 |
+| frontend/features/environments/connector-session.mjs | 2 |
 | frontend/features/environments/deletion-reconciler.ts | 0 |
 | frontend/features/environments/environment-draft.ts | 0 |
-| frontend/features/environments/environment-files-surface.tsx | 10 |
+| frontend/features/environments/environment-files-surface.tsx | 13 |
 | frontend/features/environments/environment-manager.ts | 2 |
 | frontend/features/environments/environment-operation-journal.ts | 0 |
 | frontend/features/environments/environment-rename-dialog.tsx | 7 |
@@ -520,7 +520,7 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 | /my-submissions | frontend/app.tsx#MySubmissionsRoute | 117 | frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/select.tsx#Select; frontend/components/ui/select.tsx#SelectContent; frontend/components/ui/select.tsx#SelectItem; frontend/components/ui/select.tsx#SelectTrigger; frontend/components/ui/select.tsx#SelectValue |
 | /tasks | frontend/app.tsx#TasksRoute; frontend/lib/tasks-data.ts#*; frontend/pages/tasks/task-editor.tsx#TaskEditor | 165 | frontend/components/motion/combobox.tsx#Combobox; frontend/components/motion/combobox.tsx#ComboboxContent; frontend/components/motion/combobox.tsx#ComboboxItem; frontend/components/motion/combobox.tsx#ComboboxList; frontend/components/motion/combobox.tsx#ComboboxTrigger; frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/select.tsx#Select; frontend/components/ui/select.tsx#SelectContent; frontend/components/ui/select.tsx#SelectItem; frontend/components/ui/select.tsx#SelectTrigger; frontend/components/ui/select.tsx#SelectValue |
 | /boards | frontend/app.tsx#BoardsRoute | 90 | frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/select.tsx#Select; frontend/components/ui/select.tsx#SelectContent; frontend/components/ui/select.tsx#SelectItem; frontend/components/ui/select.tsx#SelectTrigger; frontend/components/ui/select.tsx#SelectValue |
-| /environments | frontend/features/environments/environments-page.tsx#EnvironmentsPage; frontend/features/environments/environment-manager.ts#getEnvironmentManager | 150 | frontend/components/motion/combobox.tsx#Combobox; frontend/components/motion/combobox.tsx#ComboboxContent; frontend/components/motion/combobox.tsx#ComboboxItem; frontend/components/motion/combobox.tsx#ComboboxList; frontend/components/motion/combobox.tsx#ComboboxTrigger; frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/select.tsx#Select; frontend/components/ui/select.tsx#SelectContent; frontend/components/ui/select.tsx#SelectItem; frontend/components/ui/select.tsx#SelectTrigger; frontend/components/ui/select.tsx#SelectValue |
+| /environments | frontend/features/environments/environments-page.tsx#EnvironmentsPage; frontend/features/environments/environment-manager.ts#getEnvironmentManager | 153 | frontend/components/motion/combobox.tsx#Combobox; frontend/components/motion/combobox.tsx#ComboboxContent; frontend/components/motion/combobox.tsx#ComboboxItem; frontend/components/motion/combobox.tsx#ComboboxList; frontend/components/motion/combobox.tsx#ComboboxTrigger; frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/select.tsx#Select; frontend/components/ui/select.tsx#SelectContent; frontend/components/ui/select.tsx#SelectItem; frontend/components/ui/select.tsx#SelectTrigger; frontend/components/ui/select.tsx#SelectValue |
 | /settings | frontend/pages/settings-page.tsx#SettingsPage | 46 | frontend/components/ui/button.tsx#StatefulButton; frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/card.tsx#CardDescription; frontend/components/ui/card.tsx#CardHeader; frontend/components/ui/card.tsx#CardTitle; frontend/components/ui/select.tsx#Select; frontend/components/ui/select.tsx#SelectContent; frontend/components/ui/select.tsx#SelectItem; frontend/components/ui/select.tsx#SelectTrigger; frontend/components/ui/select.tsx#SelectValue |
 | /admin | frontend/pages/admin/admin-dashboard-route.tsx#AdminDashboardRoute | 48 | frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/card.tsx#CardHeader; frontend/components/ui/card.tsx#CardTitle |
 | /admin/submissions | frontend/app.tsx#ReviewQueueRoute | 124 | frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/select.tsx#Select; frontend/components/ui/select.tsx#SelectContent; frontend/components/ui/select.tsx#SelectItem; frontend/components/ui/select.tsx#SelectTrigger; frontend/components/ui/select.tsx#SelectValue |
@@ -547,7 +547,7 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 | &lt;anonymous-home&gt; | frontend/pages/workbench-landing/public-workbench-page.tsx#PublicWorkbenchPage | 68 | frontend/components/ui/card.tsx#Card |
 | &lt;login&gt; | frontend/pages/login-page.tsx#LoginPage | 27 | frontend/components/ui/button.tsx#StatefulButton; frontend/components/ui/card.tsx#Card; frontend/components/ui/card.tsx#CardContent; frontend/components/ui/card.tsx#CardDescription; frontend/components/ui/card.tsx#CardHeader; frontend/components/ui/card.tsx#CardTitle |
 
-尚未归入上述入口的候选：173。这些可能是 App 全局守卫、未接线组件或静态图盲区，必须核对，不能删掉以提高覆盖率。
+尚未归入上述入口的候选：174。这些可能是 App 全局守卫、未接线组件或静态图盲区，必须核对，不能删掉以提高覆盖率。
 
 ## frontend/app.tsx
 
@@ -2340,8 +2340,8 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 | 位置 / 所有者 | 控件 / 事件 / 标签 | handler 或导航 | 状态 / 二级操作上下文 |
 | --- | --- | --- | --- |
 | 16:5 cancellable | signal.addEventListener  | 'abort', abort, { once: true } |  |
-| 164:3 createAccountVmNetwork | events?.addEventListener  | 'offline', offline |  |
-| 165:3 createAccountVmNetwork | events?.addEventListener  | 'pagehide', pagehide |  |
+| 172:3 createAccountVmNetwork | events?.addEventListener  | 'offline', offline |  |
+| 173:3 createAccountVmNetwork | events?.addEventListener  | 'pagehide', pagehide |  |
 
 ## frontend/features/environments/account-vm-runtime.mjs
 
@@ -2359,22 +2359,26 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 
 | 位置 / 所有者 | 控件 / 事件 / 标签 | handler 或导航 | 状态 / 二级操作上下文 |
 | --- | --- | --- | --- |
-| 24:2 createVmConnectorSession | signal.addEventListener  | 'abort', abort, {once:true} |  |
+| 25:2 createVmConnectorSession | signal.addEventListener  | 'abort', abort, {once:true} |  |
+| 66:2 createUnkernelConnectorSession | signal.addEventListener  | 'abort', abort, { once: true } |  |
 
 ## frontend/features/environments/environment-files-surface.tsx
 
 | 位置 / 所有者 | 控件 / 事件 / 标签 | handler 或导航 | 状态 / 二级操作上下文 |
 | --- | --- | --- | --- |
-| 25:37 EnvironmentFiles | section  |  | aria-busy=vm.status === 'preparing'; {"kind":"branch","expression":"vm.status !== 'ready'","branch":"true"} |
-| 37:7 EnvironmentFiles | Button t('ENV_FILES_CLOSE') | onClick=onClose; type="button" | earlier return: vm.status !== 'ready' |
-| 42:9 EnvironmentFiles | Button t('ENV_START_VM') | onClick=() =&gt; void start(); type="button" | disabled=busy &#124;&#124; snapshot.status === 'running'; aria-disabled=busy &#124;&#124; snapshot.status === 'running'; earlier return: vm.status !== 'ready' |
-| 43:9 EnvironmentFiles | Button t('ENV_STOP_VM') | onClick=() =&gt; void stop(); type="button" | disabled=snapshot.status !== 'running'; earlier return: vm.status !== 'ready' |
-| 44:9 EnvironmentFiles | Button t('ENV_SAVE_VM') | onClick=() =&gt; void save(); type="button" | disabled=snapshot.status !== 'running' &#124;&#124; busy &#124;&#124; environment.type !== 'personal'; earlier return: vm.status !== 'ready' |
-| 45:9 EnvironmentFiles | Button t('ENV_RESTORE_VM') | onClick=() =&gt; void restore(); type="button" | disabled=busy &#124;&#124; snapshot.status === 'running' &#124;&#124; environment.type !== 'personal'; earlier return: vm.status !== 'ready' |
-| 48:17 EnvironmentFiles | p error |  | {"kind":"logical","expression":"error","operator":"&&"}; earlier return: vm.status !== 'ready' |
-| 49:59 EnvironmentFiles | p snapshot.reason |  | {"kind":"logical","expression":"snapshot.status === 'failed' && snapshot.reason","operator":"&&"}; earlier return: vm.status !== 'ready' |
-| 54:9 EnvironmentFiles | Input  | onChange=setInput; onKeyDown=event =&gt; { if (event.key === 'Enter') { event.preventDefault(); void send(); } } | disabled=snapshot.status !== 'running'; {"kind":"container","tag":"div","attributes":{"aria-busy":"snapshot.status === 'booting'"}}; earlier return: vm.statu… |
-| 55:9 EnvironmentFiles | Button t('ENV_TERMINAL_SEND') | onClick=() =&gt; void send(); type="button" | disabled=snapshot.status !== 'running' &#124;&#124; !input; {"kind":"container","tag":"div","attributes":{"aria-busy":"snapshot.status === 'booting'"}}; earl… |
+| 33:37 EnvironmentFiles | section  |  | aria-busy=vm.status === 'preparing'; {"kind":"branch","expression":"vm.status !== 'ready'","branch":"true"} |
+| 61:7 EnvironmentFiles | Button t('ENV_FILES_CLOSE') | onClick=onClose; type="button" | earlier return: vm.status !== 'ready' |
+| 66:9 EnvironmentFiles | Button t('ENV_START_VM') | onClick=() =&gt; void start(false); type="button" | disabled=busy &#124;&#124; snapshot.status === 'running'; aria-disabled=busy &#124;&#124; snapshot.status === 'running'; earlier return: vm.status !== 'ready' |
+| 67:9 EnvironmentFiles | Button t('ENV_STOP_VM') | onClick=() =&gt; void stop(); type="button" | disabled=snapshot.status !== 'running'; earlier return: vm.status !== 'ready' |
+| 68:9 EnvironmentFiles | Button t('ENV_SAVE_VM') | onClick=() =&gt; void save(); type="button" | disabled=snapshot.status !== 'running' &#124;&#124; busy &#124;&#124; environment.type !== 'personal'; earlier return: vm.status !== 'ready' |
+| 69:9 EnvironmentFiles | Button t('ENV_RESTORE_VM') | onClick=() =&gt; void start(true); type="button" | disabled=busy &#124;&#124; snapshot.status === 'running' &#124;&#124; environment.type !== 'personal'; earlier return: vm.status !== 'ready' |
+| 72:17 EnvironmentFiles | p error |  | {"kind":"logical","expression":"error","operator":"&&"}; earlier return: vm.status !== 'ready' |
+| 73:59 EnvironmentFiles | p snapshot.reason |  | {"kind":"logical","expression":"snapshot.status === 'failed' && snapshot.reason","operator":"&&"}; earlier return: vm.status !== 'ready' |
+| 79:9 EnvironmentFiles | Input  | onChange=setConnectorPort | disabled=busy &#124;&#124; snapshot.status === 'running'; earlier return: vm.status !== 'ready' |
+| 80:9 EnvironmentFiles | Input  | onChange=setConnectorId | disabled=busy &#124;&#124; snapshot.status === 'running'; earlier return: vm.status !== 'ready' |
+| 81:9 EnvironmentFiles | Input  | onChange=setPairingCode; type="password" | disabled=busy &#124;&#124; snapshot.status === 'running'; earlier return: vm.status !== 'ready' |
+| 88:9 EnvironmentFiles | Input  | onChange=setInput; onKeyDown=event =&gt; { if (event.key === 'Enter') { event.preventDefault(); void send(); } } | disabled=snapshot.status !== 'running'; {"kind":"container","tag":"div","attributes":{"aria-busy":"snapshot.status === 'booting'"}}; earlier return: vm.statu… |
+| 89:9 EnvironmentFiles | Button t('ENV_TERMINAL_SEND') | onClick=() =&gt; void send(); type="button" | disabled=snapshot.status !== 'running' &#124;&#124; !input; {"kind":"container","tag":"div","attributes":{"aria-busy":"snapshot.status === 'booting'"}}; earl… |
 
 ## frontend/features/environments/environment-manager.ts
 

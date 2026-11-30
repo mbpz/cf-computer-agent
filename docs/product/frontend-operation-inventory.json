@@ -3120,16 +3120,19 @@
         "frontend/components/ui/pagination.tsx:73:37",
         "frontend/components/ui/pagination.tsx:74:5",
         "frontend/components/ui/skeleton.tsx:18:3",
-        "frontend/features/environments/environment-files-surface.tsx:25:37",
-        "frontend/features/environments/environment-files-surface.tsx:37:7",
-        "frontend/features/environments/environment-files-surface.tsx:42:9",
-        "frontend/features/environments/environment-files-surface.tsx:43:9",
-        "frontend/features/environments/environment-files-surface.tsx:44:9",
-        "frontend/features/environments/environment-files-surface.tsx:45:9",
-        "frontend/features/environments/environment-files-surface.tsx:48:17",
-        "frontend/features/environments/environment-files-surface.tsx:49:59",
-        "frontend/features/environments/environment-files-surface.tsx:54:9",
-        "frontend/features/environments/environment-files-surface.tsx:55:9",
+        "frontend/features/environments/environment-files-surface.tsx:33:37",
+        "frontend/features/environments/environment-files-surface.tsx:61:7",
+        "frontend/features/environments/environment-files-surface.tsx:66:9",
+        "frontend/features/environments/environment-files-surface.tsx:67:9",
+        "frontend/features/environments/environment-files-surface.tsx:68:9",
+        "frontend/features/environments/environment-files-surface.tsx:69:9",
+        "frontend/features/environments/environment-files-surface.tsx:72:17",
+        "frontend/features/environments/environment-files-surface.tsx:73:59",
+        "frontend/features/environments/environment-files-surface.tsx:79:9",
+        "frontend/features/environments/environment-files-surface.tsx:80:9",
+        "frontend/features/environments/environment-files-surface.tsx:81:9",
+        "frontend/features/environments/environment-files-surface.tsx:88:9",
+        "frontend/features/environments/environment-files-surface.tsx:89:9",
         "frontend/features/environments/environment-manager.ts:42:3",
         "frontend/features/environments/environment-manager.ts:51:51",
         "frontend/features/environments/environment-rename-dialog.tsx:45:5",
@@ -6238,11 +6241,12 @@
     "frontend/features/environments/account-network-owner.mjs:23:3",
     "frontend/features/environments/account-network-owner.mjs:45:3",
     "frontend/features/environments/account-network.mjs:16:5",
-    "frontend/features/environments/account-network.mjs:164:3",
-    "frontend/features/environments/account-network.mjs:165:3",
+    "frontend/features/environments/account-network.mjs:172:3",
+    "frontend/features/environments/account-network.mjs:173:3",
     "frontend/features/environments/account-vm-runtime.mjs:63:3",
     "frontend/features/environments/authenticated-vm-runtime.ts:43:9",
-    "frontend/features/environments/connector-session.mjs:24:2",
+    "frontend/features/environments/connector-session.mjs:25:2",
+    "frontend/features/environments/connector-session.mjs:66:2",
     "frontend/features/environments/files/asset-import-panel.tsx:25:7",
     "frontend/features/environments/files/asset-import-panel.tsx:26:7",
     "frontend/features/environments/files/asset-import-panel.tsx:31:7",
@@ -37179,10 +37183,10 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/account-network.mjs:164:3",
+      "id": "frontend/features/environments/account-network.mjs:172:3",
       "path": "frontend/features/environments/account-network.mjs",
       "owner": "createAccountVmNetwork",
-      "line": 164,
+      "line": 172,
       "column": 3,
       "kind": "listener",
       "tag": "events?.addEventListener",
@@ -37199,10 +37203,10 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/account-network.mjs:165:3",
+      "id": "frontend/features/environments/account-network.mjs:173:3",
       "path": "frontend/features/environments/account-network.mjs",
       "owner": "createAccountVmNetwork",
-      "line": 165,
+      "line": 173,
       "column": 3,
       "kind": "listener",
       "tag": "events?.addEventListener",
@@ -37261,10 +37265,10 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/connector-session.mjs:24:2",
+      "id": "frontend/features/environments/connector-session.mjs:25:2",
       "path": "frontend/features/environments/connector-session.mjs",
       "owner": "createVmConnectorSession",
-      "line": 24,
+      "line": 25,
       "column": 2,
       "kind": "listener",
       "tag": "signal.addEventListener",
@@ -37282,10 +37286,31 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:25:37",
+      "id": "frontend/features/environments/connector-session.mjs:66:2",
+      "path": "frontend/features/environments/connector-session.mjs",
+      "owner": "createUnkernelConnectorSession",
+      "line": 66,
+      "column": 2,
+      "kind": "listener",
+      "tag": "signal.addEventListener",
+      "event": "'abort'",
+      "arguments": [
+        "'abort'",
+        "abort",
+        "{ once: true }"
+      ],
+      "attributes": {},
+      "handlers": {},
+      "spreads": [],
+      "labels": [],
+      "context": [],
+      "earlyReturns": []
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:33:37",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 25,
+      "line": 33,
       "column": 37,
       "kind": "jsx",
       "tag": "section",
@@ -37309,10 +37334,10 @@
       "earlyReturns": []
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:37:7",
+      "id": "frontend/features/environments/environment-files-surface.tsx:61:7",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 37,
+      "line": 61,
       "column": 7,
       "kind": "jsx",
       "tag": "Button",
@@ -37338,10 +37363,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:42:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:66:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 42,
+      "line": 66,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37350,10 +37375,10 @@
         "data-vm-start": "true",
         "disabled": "busy || snapshot.status === 'running'",
         "aria-disabled": "busy || snapshot.status === 'running'",
-        "onClick": "() => void start()"
+        "onClick": "() => void start(false)"
       },
       "handlers": {
-        "onClick": "() => void start()"
+        "onClick": "() => void start(false)"
       },
       "spreads": [],
       "labels": [
@@ -37368,10 +37393,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:43:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:67:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 43,
+      "line": 67,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37398,10 +37423,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:44:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:68:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 44,
+      "line": 68,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37428,10 +37453,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:45:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:69:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 45,
+      "line": 69,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
@@ -37440,10 +37465,10 @@
         "variant": "\"outline\"",
         "data-vm-restore": "true",
         "disabled": "busy || snapshot.status === 'running' || environment.type !== 'personal'",
-        "onClick": "() => void restore()"
+        "onClick": "() => void start(true)"
       },
       "handlers": {
-        "onClick": "() => void restore()"
+        "onClick": "() => void start(true)"
       },
       "spreads": [],
       "labels": [
@@ -37458,10 +37483,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:48:17",
+      "id": "frontend/features/environments/environment-files-surface.tsx:72:17",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 48,
+      "line": 72,
       "column": 17,
       "kind": "jsx",
       "tag": "p",
@@ -37490,10 +37515,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:49:59",
+      "id": "frontend/features/environments/environment-files-surface.tsx:73:59",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 49,
+      "line": 73,
       "column": 59,
       "kind": "jsx",
       "tag": "p",
@@ -37521,10 +37546,100 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:54:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:79:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 54,
+      "line": 79,
+      "column": 9,
+      "kind": "jsx",
+      "tag": "Input",
+      "attributes": {
+        "data-connector-port": "true",
+        "aria-label": "t('ENV_CONNECTOR_PORT')",
+        "label": "t('ENV_CONNECTOR_PORT')",
+        "value": "connectorPort",
+        "disabled": "busy || snapshot.status === 'running'",
+        "onChange": "setConnectorPort",
+        "inputMode": "\"numeric\""
+      },
+      "handlers": {
+        "onChange": "setConnectorPort"
+      },
+      "spreads": [],
+      "labels": [],
+      "context": [],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:80:9",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 80,
+      "column": 9,
+      "kind": "jsx",
+      "tag": "Input",
+      "attributes": {
+        "data-connector-id": "true",
+        "aria-label": "t('ENV_CONNECTOR_ID')",
+        "label": "t('ENV_CONNECTOR_ID')",
+        "value": "connectorId",
+        "disabled": "busy || snapshot.status === 'running'",
+        "onChange": "setConnectorId"
+      },
+      "handlers": {
+        "onChange": "setConnectorId"
+      },
+      "spreads": [],
+      "labels": [],
+      "context": [],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:81:9",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 81,
+      "column": 9,
+      "kind": "jsx",
+      "tag": "Input",
+      "attributes": {
+        "data-pairing-code": "true",
+        "aria-label": "t('ENV_PAIRING_CODE')",
+        "label": "t('ENV_PAIRING_CODE')",
+        "value": "pairingCode",
+        "disabled": "busy || snapshot.status === 'running'",
+        "onChange": "setPairingCode",
+        "type": "\"password\"",
+        "autoComplete": "\"off\""
+      },
+      "handlers": {
+        "onChange": "setPairingCode"
+      },
+      "spreads": [],
+      "labels": [],
+      "context": [],
+      "earlyReturns": [
+        {
+          "condition": "vm.status !== 'ready'",
+          "source": "if (vm.status !== 'ready') return <section data-environment-files data-environment-files-state={vm.status} aria-busy={vm.status === 'preparing'} role={vm.status === 'unavailable' ? 'alert' : undefined} className=\"rounded-md border p-4\"><p>{t(vm.status === 'preparing' ? 'ENV_RUNTIME_PREPARING' : 'ENV_RUNTIME_UNAVAILABLE')}</p></section>;"
+        }
+      ]
+    },
+    {
+      "id": "frontend/features/environments/environment-files-surface.tsx:88:9",
+      "path": "frontend/features/environments/environment-files-surface.tsx",
+      "owner": "EnvironmentFiles",
+      "line": 88,
       "column": 9,
       "kind": "jsx",
       "tag": "Input",
@@ -37560,10 +37675,10 @@
       ]
     },
     {
-      "id": "frontend/features/environments/environment-files-surface.tsx:55:9",
+      "id": "frontend/features/environments/environment-files-surface.tsx:89:9",
       "path": "frontend/features/environments/environment-files-surface.tsx",
       "owner": "EnvironmentFiles",
-      "line": 55,
+      "line": 89,
       "column": 9,
       "kind": "jsx",
       "tag": "Button",
