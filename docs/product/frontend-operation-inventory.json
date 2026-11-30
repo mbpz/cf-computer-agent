@@ -255,6 +255,7 @@
     "frontend/features/environments/storage/reconcile-checkpoints.ts",
     "frontend/features/environments/storage/unkernel-checkpoint.mjs",
     "frontend/features/environments/storage/unkernel-checkpoints.mjs",
+    "frontend/features/environments/unkernel-connector-net.mjs",
     "frontend/features/environments/unkernel-session.mjs",
     "frontend/lib/activity-data.ts",
     "frontend/lib/admin-analytics-data.ts",

@@ -7,7 +7,7 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 自定义组件回调可能是状态通知而非用户操作；spread、动态菜单数据、跨组件条件传播、门户/第三方控件、createElement/innerHTML 动态生成的控件及 CSS 可见性需人工展开。未求值条件，不承诺列出所有运行时状态组合。
 运行 `npm run audit:frontend-operations` 验证无漂移；只有有意更新证据才运行 `npm run inventory:frontend-operations`。
 
-源码文件：484；操作/转发候选：1831。无候选文件也逐一列出，防止静默遗漏扫描范围。
+源码文件：485；操作/转发候选：1831。无候选文件也逐一列出，防止静默遗漏扫描范围。
 
 | 源文件 | 候选数 |
 | --- | ---: |
@@ -264,6 +264,7 @@ JSON 保留完整属性、handler、条件分支/重复模板、弹层祖先和�
 | frontend/features/environments/storage/reconcile-checkpoints.ts | 1 |
 | frontend/features/environments/storage/unkernel-checkpoint.mjs | 0 |
 | frontend/features/environments/storage/unkernel-checkpoints.mjs | 2 |
+| frontend/features/environments/unkernel-connector-net.mjs | 0 |
 | frontend/features/environments/unkernel-session.mjs | 0 |
 | frontend/lib/activity-data.ts | 0 |
 | frontend/lib/admin-analytics-data.ts | 0 |
