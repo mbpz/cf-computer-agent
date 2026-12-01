@@ -11,16 +11,12 @@ declare const document: {
 const root = document.getElementById("root");
 if (!root) throw new Error("FRONTEND_ROOT_MISSING");
 if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
-  // Check for the shell worker immediately; the v3 worker deletes every older
-  // cache, including assets and error responses cached by v2. Reload once after a
-  // controller change so a page controlled by the old worker stops using its cache.
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (sessionStorage.getItem("memory-garden-sw-reloaded") === "1") return;
-    sessionStorage.setItem("memory-garden-sw-reloaded", "1");
-    location.reload();
-  });
-  void navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" })
-    .then((registration) => registration.update())
+  // The old shell worker cached transient 500 responses for immutable assets and
+  // left clients on a broken build. The app no longer uses a service worker:
+  // remove every registration and its caches so the next load takes the network.
+  void navigator.serviceWorker.getRegistrations()
+    .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+    .then(() => (typeof caches === "undefined" ? undefined : caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key))))))
     .catch(() => undefined);
 }
   createRoot(root as Parameters<typeof createRoot>[0]).render(
