@@ -21,6 +21,8 @@ export interface ConnectorNetConnection {
 }
 export function createUnkernelConnectorNet(options: { client: ConnectorNetClient; maxStreams?: number }): {
   backend: {
+    send(frame: Uint8Array): void;
+    attach(host: unknown): void;
     connect(address: { host: string; port: number }, events: ConnectorNetEvents): ConnectorNetConnection;
     lookup(name: string): Promise<string[]>;
     close(): void;

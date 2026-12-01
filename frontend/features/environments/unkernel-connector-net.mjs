@@ -53,6 +53,11 @@ export function createUnkernelConnectorNet({ client, maxStreams = 8 }) {
     }
   }
   const backend = {
+    // unkernel's browser WASI host probes a net object with send(); the kernel
+    // itself uses connect/lookup/close. Keep a bounded no-op so a host helper
+    // cannot panic the guest when it is offered the same backend object.
+    send() {},
+    attach() {},
     connect({ host, port }, events) {
       if (!live() || streams.size >= maxStreams || typeof host !== 'string' || !host || host.length > 253
         || !Number.isSafeInteger(port) || port < 1 || port > 65535) throw new Error('CONNECTOR_CONNECT_INVALID');
@@ -90,9 +95,11 @@ export function createUnkernelConnectorNet({ client, maxStreams = 8 }) {
       if (!live()) throw Object.assign(new Error('CONNECTOR_CLOSED'), { code: 'ENOTFOUND' });
       try {
         const result = await client.resolve(name);
+        console.info('[connector lookup]', name, result);
         if (!validIpv4(result?.address)) throw new Error('ENOTFOUND');
         return [result.address];
-      } catch {
+      } catch (cause) {
+        console.error('[connector lookup failed]', name, cause);
         throw Object.assign(new Error('ENOTFOUND'), { code: 'ENOTFOUND' });
       }
     },

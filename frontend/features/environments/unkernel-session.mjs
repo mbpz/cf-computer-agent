@@ -12,7 +12,7 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint, net } = 
   let exitReported = false;
   const emit = (text) => { if (!closed && text) onOutput(text); };
   const ready = (async () => {
-    const [{ createKernel, MemoryFs }, wasm, codec] = await Promise.all([
+    const [{ createKernel, MemoryFs, NetStack }, wasm, codec] = await Promise.all([
       import('unkernel'),
       import('unkernel/unkernel.wasm?url'),
       import('./storage/unkernel-checkpoint.mjs'),
@@ -25,8 +25,10 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint, net } = 
       for (const file of decoded.files) workspace.writeFile(file.path, file.data);
     }
     if (closed) throw new Error('VM_NOT_RUNNING');
-    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', ...(net ? { net, worker: false } : { net: false }), memoryMiB: 256, mounts: { '/mnt/work': workspace }, ...(restore ? { restore } : {}) });
+    const netDevice = net ? new NetStack({ backend: net }) : false;
+    vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', worker: false, net: netDevice, memoryMiB: 256, ...(net ? {} : { mounts: { '/mnt/work': workspace } }), ...(restore ? { restore } : {}) });
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
+    vm.exited.then((result) => emit(`\n[unkernel exit] ${JSON.stringify(result)}\n`), (error) => emit(`\n[unkernel exit] ${error instanceof Error ? error.message : String(error)}\n`));
     // The distro boots a real init rather than a console shell; use a PTY for
     // the interactive session while keeping kernel boot output visible.
     const stopConsole = vm.onOutput((bytes) => emit(outputDecoder.decode(bytes, { stream: true })));

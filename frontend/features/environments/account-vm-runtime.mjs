@@ -33,7 +33,7 @@ export function createAccountVmRuntime({ owner, locks = globalThis.navigator?.lo
     run.operation.abort();
     run.cancelWait.resolve();
     run.started.reject(new Error(reason));
-    publish({ status: 'stopping', output: '', reason });
+    publish({ status: 'stopping', output: `${snapshot.output}\n[runtime] ${reason}`.slice(-OUTPUT_LIMIT), reason });
     // Disconnect only an existing network handle; stopping never creates one.
     try { owner.disconnectEnvironment(run.environment.id); } catch { /* Worker still must terminate. */ }
   }
@@ -152,7 +152,7 @@ export function createAccountVmRuntime({ owner, locks = globalThis.navigator?.lo
           publish({ status: 'running' });
           run.started.resolve();
           scheduleSave(run);
-        }, () => { if (live(run)) void halt(run, 'BOOT_FAILED').catch(() => {}); });
+        }, (error) => { if (live(run)) void halt(run, error instanceof Error && error.message ? error.message : 'BOOT_FAILED').catch(() => {}); });
         await run.release.promise;
       })).catch(error => {
         if (!run.cancelled) {
@@ -162,7 +162,7 @@ export function createAccountVmRuntime({ owner, locks = globalThis.navigator?.lo
       }).finally(() => {
         if (current !== run) return;
         current = undefined;
-        publish({ status: owner.signal.aborted ? 'closed' : 'idle', environmentId: null, output: '' });
+        publish({ status: owner.signal.aborted ? 'closed' : 'idle', environmentId: null, output: snapshot.output });
       });
       return run.started.promise;
     },
