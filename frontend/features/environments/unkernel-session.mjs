@@ -28,6 +28,13 @@ export function createUnkernelSession({ onOutput, onClosed, checkpoint, net } = 
     const netDevice = net ? new NetStack({ backend: net }) : false;
     vm = await createKernel({ kernel: wasm.default, distro: '/unkernel/alpine.erofs', worker: false, net: netDevice, memoryMiB: 256, ...(net ? {} : { mounts: { '/mnt/work': workspace } }), ...(restore ? { restore } : {}) });
     if (closed) { vm.stop(); throw new Error('VM_NOT_RUNNING'); }
+    if (net) {
+      // Alpine's init leaves resolv.conf pointing at 127.0.0.1 when DHCP has not
+      // written it yet; the unkernel NetStack DNS proxy is always 10.0.2.3.
+      try {
+        await vm.exec('/bin/sh', ['-c', 'printf \'nameserver 10.0.2.3\\n\' > /etc/resolv.conf']);
+      } catch { /* the image may not have started /bin/sh yet; DNS is still testable */ }
+    }
     vm.exited.then((result) => emit(`\n[unkernel exit] ${JSON.stringify(result)}\n`), (error) => emit(`\n[unkernel exit] ${error instanceof Error ? error.message : String(error)}\n`));
     // The distro boots a real init rather than a console shell; use a PTY for
     // the interactive session while keeping kernel boot output visible.
